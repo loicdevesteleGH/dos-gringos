@@ -1,0 +1,83 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --background: 42 76% 95%;
+  --foreground: 35 22% 12%;
+  --card: 42 76% 97%;
+  --card-foreground: 35 22% 12%;
+  --popover: 42 76% 97%;
+  --popover-foreground: 35 22% 12%;
+  --primary: 10 68% 42%;
+  --primary-foreground: 42 76% 97%;
+  --secondary: 45 86% 64%;
+  --secondary-foreground: 35 22% 12%;
+  --muted: 38 32% 88%;
+  --muted-foreground: 34 11% 39%;
+  --accent: 151 34% 31%;
+  --accent-foreground: 42 76% 97%;
+  --destructive: 0 72% 42%;
+  --destructive-foreground: 42 76% 97%;
+  --border: 34 24% 75%;
+  --input: 34 24% 75%;
+  --ring: 10 68% 42%;
+  --radius: 0.5rem;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top left, rgba(244, 195, 80, 0.2), transparent 34rem),
+    linear-gradient(180deg, #fff7e6 0%, #f3e1bd 100%);
+  color: hsl(var(--foreground));
+  font-family:
+    "Avenir Next",
+    "Segoe UI",
+    system-ui,
+    -apple-system,
+    sans-serif;
+  line-height: 1.5;
+}
+
+body::before {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.74' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.24'/%3E%3C/svg%3E");
+  content: "";
+  opacity: 0.34;
+}
+
+::selection {
+  background: #f4c350;
+  color: #241f19;
+}
+
+@layer utilities {
+  .section-pad {
+    @apply px-4 py-20 sm:px-6 lg:px-10 lg:py-28;
+  }
+
+  .content-wrap {
+    @apply mx-auto w-full max-w-7xl;
+  }
+
+  .eyebrow {
+    @apply text-xs font-black uppercase tracking-[0.18em] text-[#b23722];
+  }
+
+  .display {
+    @apply text-5xl font-black leading-[0.92] tracking-normal text-[#241f19] sm:text-6xl lg:text-7xl;
+  }
+}
