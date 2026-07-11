@@ -12,6 +12,7 @@ import {
   UsersRound
 } from "lucide-react";
 
+import { CookieSettingsButton } from "@/components/cookie-consent";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import {
@@ -402,6 +403,8 @@ function Footer({
 }) {
   const labels = legalLabels[locale];
   const termsHref = locale === "nl" ? "/nl/voorwaarden" : "/en/terms";
+  const cookieSettingsLabel =
+    locale === "nl" ? "Cookievoorkeuren" : "Cookie preferences";
   const companyLine =
     locale === "nl"
       ? "Stoffelan VOF · Kortrijksestraat 449, 8020 Oostkamp · Ondernemingsnummer 1019.685.576 · Btw BE 1019.685.576"
@@ -429,6 +432,9 @@ function Footer({
             <a href={content.contact.emailHref}>{content.contact.email}</a>
             <a href={`/${locale}/privacy`}>{labels.privacy}</a>
             <a href={`/${locale}/cookies`}>{labels.cookies}</a>
+            <CookieSettingsButton className="font-bold text-[#675b49] transition hover:text-[#b23722]">
+              {cookieSettingsLabel}
+            </CookieSettingsButton>
             <a href={termsHref}>{labels.terms}</a>
           </div>
         </div>

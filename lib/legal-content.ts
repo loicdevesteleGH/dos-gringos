@@ -14,6 +14,7 @@ export const legalLabels = {
   nl: {
     privacy: "Privacy",
     cookies: "Cookies",
+    cookieSettings: "Cookievoorkeuren openen",
     terms: "Voorwaarden",
     back: "Terug naar website",
     updated: "Laatst bijgewerkt: 9 juli 2026",
@@ -23,6 +24,7 @@ export const legalLabels = {
   en: {
     privacy: "Privacy",
     cookies: "Cookies",
+    cookieSettings: "Open cookie preferences",
     terms: "Terms",
     back: "Back to website",
     updated: "Last updated: 9 July 2026",
@@ -82,27 +84,51 @@ export const legalPages = {
       description:
         "Informatie over cookies en vergelijkbare technieken op de website van Dos Gringos.",
       intro:
-        "Deze website is opgezet als eenvoudige marketingwebsite zonder advertentiecookies, trackingcookies of analyticscookies.",
+        "Dit cookiebeleid legt uit welke opslag deze website gebruikt, waarvoor toestemming gevraagd wordt en hoe je je keuze later kan wijzigen of intrekken.",
       sections: [
         {
-          title: "Welke cookies gebruiken we?",
+          title: "Wat zijn cookies en vergelijkbare technieken?",
           body: [
-            "De website plaatst zelf geen marketingcookies, trackingcookies of analyticscookies.",
-            "Strikt noodzakelijke technische cookies of tijdelijke opslag kunnen door de hostingomgeving of browser gebruikt worden om de website veilig en correct te tonen."
+            "Cookies zijn kleine tekstbestanden die op je toestel kunnen worden geplaatst. Vergelijkbare technieken, zoals localStorage, kunnen ook informatie in je browser bewaren.",
+            "Volgens de Belgische en Europese regels mogen niet-noodzakelijke cookies of vergelijkbare technieken pas geplaatst worden nadat je daarvoor vrij, specifiek, geïnformeerd en ondubbelzinnig toestemming hebt gegeven."
           ]
         },
         {
-          title: "Geen cookie-banner nodig in deze versie",
+          title: "Welke categorieën gebruiken we?",
           body: [
-            "Omdat deze versie geen niet-noodzakelijke cookies plaatst, tonen we geen cookiebanner.",
-            "Als later analytics, advertenties, embedded social media of trackingtools worden toegevoegd, moet vooraf een correcte cookietoestemming worden ingebouwd."
+            "Noodzakelijke opslag: altijd actief. Dit is nodig om de website veilig en correct te tonen en om je cookievoorkeur te bewaren. Rechtsgrond: gerechtvaardigd belang en noodzakelijkheid voor de gevraagde dienst.",
+            "Analytische cookies: optioneel. Deze mogen later alleen gebruikt worden om algemene bezoekersstatistieken te meten nadat je toestemming geeft. Momenteel zijn er geen analyticscookies actief.",
+            "Marketingcookies: optioneel. Deze mogen later alleen gebruikt worden voor advertenties, remarketing of externe tracking nadat je toestemming geeft. Momenteel zijn er geen marketingcookies actief."
           ]
         },
         {
-          title: "Browserinstellingen",
+          title: "Welke gegevens bewaren we nu?",
+          body: [
+            "De website bewaart je keuze in localStorage onder de naam dos-gringos-cookie-consent-v1.",
+            "Deze voorkeur bevat alleen je keuze voor noodzakelijke, analytische en marketingcategorieën, de datum van je keuze en de versie van de toestemmingsbanner. Deze voorkeur blijft bewaard tot je ze wist of wij een nieuwe toestemmingsversie vragen.",
+            "Dos Gringos geeft deze cookievoorkeur niet door aan advertentienetwerken of analyticsleveranciers."
+          ]
+        },
+        {
+          title: "Toestemming geven, weigeren of wijzigen",
+          body: [
+            "Bij je eerste bezoek kan je alle optionele cookies accepteren, alle optionele cookies weigeren of je voorkeur per categorie instellen.",
+            "Weigeren is even makkelijk als accepteren. Er zijn geen vooraf aangevinkte optionele categorieën.",
+            "Je kan je keuze later wijzigen of intrekken via de knop Cookievoorkeuren in de footer van de website."
+          ]
+        },
+        {
+          title: "Derde partijen en bewaartermijnen",
+          body: [
+            "Momenteel gebruikt deze website geen externe analytics-, advertentie- of socialmediacookies.",
+            "Als later derde partijen worden toegevoegd, vullen we dit beleid eerst aan met de naam van de partij, het doel, de bewaartermijn, toegang door derden en de juiste toestemmingsinstelling."
+          ]
+        },
+        {
+          title: "Cookies verwijderen via je browser",
           body: [
             "Je kan cookies en lokale opslag beheren of verwijderen via de instellingen van je browser.",
-            "Het blokkeren van strikt noodzakelijke technische opslag kan ervoor zorgen dat sommige websites minder goed werken."
+            "Als je lokale opslag wist, kan de website je opnieuw vragen om je cookievoorkeur te kiezen."
           ]
         }
       ]
@@ -202,27 +228,51 @@ export const legalPages = {
       description:
         "Information about cookies and similar technologies on the Dos Gringos website.",
       intro:
-        "This website is built as a simple marketing website without advertising cookies, tracking cookies or analytics cookies.",
+        "This cookie policy explains which browser storage this website uses, when consent is requested and how you can later change or withdraw your choice.",
       sections: [
         {
-          title: "Which cookies do we use?",
+          title: "What are cookies and similar technologies?",
           body: [
-            "The website itself does not place marketing cookies, tracking cookies or analytics cookies.",
-            "Strictly necessary technical cookies or temporary storage may be used by the hosting environment or browser to display the website safely and correctly."
+            "Cookies are small text files that may be placed on your device. Similar technologies, such as localStorage, can also store information in your browser.",
+            "Under Belgian and European rules, non-essential cookies or similar technologies may only be placed after you have given free, specific, informed and unambiguous consent."
           ]
         },
         {
-          title: "No cookie banner in this version",
+          title: "Which categories do we use?",
           body: [
-            "Because this version does not place non-essential cookies, no cookie banner is shown.",
-            "If analytics, advertising, embedded social media or tracking tools are added later, proper prior cookie consent must be implemented."
+            "Necessary storage: always active. This is needed to display the website safely and correctly and to remember your cookie preference. Legal basis: legitimate interest and necessity for the requested service.",
+            "Analytics cookies: optional. These may later be used only to measure general visit statistics after you consent. No analytics cookies are currently active.",
+            "Marketing cookies: optional. These may later be used only for advertising, remarketing or external tracking after you consent. No marketing cookies are currently active."
           ]
         },
         {
-          title: "Browser settings",
+          title: "Which data do we store now?",
+          body: [
+            "The website stores your choice in localStorage under the name dos-gringos-cookie-consent-v1.",
+            "This preference only contains your choice for necessary, analytics and marketing categories, the date of your choice and the version of the consent banner. This preference remains stored until you delete it or we ask for consent again with a new version.",
+            "Dos Gringos does not share this cookie preference with advertising networks or analytics providers."
+          ]
+        },
+        {
+          title: "Giving, refusing or changing consent",
+          body: [
+            "On your first visit, you can accept all optional cookies, reject all optional cookies or set your preference per category.",
+            "Rejecting is as easy as accepting. Optional categories are not pre-ticked.",
+            "You can later change or withdraw your choice through the Cookie preferences button in the website footer."
+          ]
+        },
+        {
+          title: "Third parties and retention periods",
+          body: [
+            "This website currently uses no external analytics, advertising or social media cookies.",
+            "If third parties are added later, we will first update this policy with the party name, purpose, retention period, third-party access and the correct consent setting."
+          ]
+        },
+        {
+          title: "Deleting cookies through your browser",
           body: [
             "You can manage or delete cookies and local storage in your browser settings.",
-            "Blocking strictly necessary technical storage may cause some websites to work less reliably."
+            "If you delete local storage, the website may ask you to choose your cookie preference again."
           ]
         }
       ]

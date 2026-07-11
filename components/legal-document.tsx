@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 
+import { CookieSettingsButton } from "@/components/cookie-consent";
 import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import type { Locale } from "@/lib/content";
@@ -45,6 +46,11 @@ export function LegalDocument({ locale, pageKey }: LegalDocumentProps) {
             <p className="mt-4 text-sm font-bold text-[#675b49]">
               {labels.updated}
             </p>
+            {pageKey === "cookies" ? (
+              <CookieSettingsButton className="mt-6 inline-flex min-h-12 items-center justify-center rounded-full bg-[#b23722] px-6 py-3 text-sm font-black uppercase tracking-[0.08em] text-[#fff7e6] transition hover:bg-[#9e321f] active:translate-y-px">
+                {labels.cookieSettings}
+              </CookieSettingsButton>
+            ) : null}
           </div>
 
           <div className="grid gap-5">
