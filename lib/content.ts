@@ -12,118 +12,149 @@ const phoneHref = "tel:+32476799987";
 const email = "info@dos-gringos.be";
 const emailHref = `mailto:${email}`;
 
+const dishImages = {
+  tacos: "/images/dos-gringos/taco.jpg",
+  quesadillas: "/images/dos-gringos/quesadilla.jpg",
+  enchiladas: "/images/dos-gringos/enchilada.jpg",
+  nachos: "/images/dos-gringos/nachos.jpg"
+};
+
 export const siteContent = {
   nl: {
     lang: "nl-BE",
     alternate: "EN",
+    paths: {
+      home: "/nl",
+      whatWeDo: "/nl/wat-we-doen",
+      about: "/nl/over-ons"
+    },
     meta: {
       title: "Dos Gringos | Mexicaanse foodtruck voor feesten en events",
       description:
         "Dos Gringos brengt taco's, quesadilla's, enchiladas en loaded nachos naar verjaardagen, communies, huwelijken, bedrijfsfeesten en private events vanaf 30 gasten."
     },
     nav: {
-      menu: "Menu",
-      events: "Events",
-      story: "Verhaal",
+      whatWeDo: "Wat we doen",
+      about: "Over ons",
       booking: "Boeken",
       contact: "Contact"
     },
     hero: {
-      eyebrow: "Mexicaanse foodtruck uit de buurt",
-      title: "Mexicaanse foodtruck voor feesten en events",
-      body:
-        "Dos Gringos brengt tacos, quesadillas, enchiladas en loaded nachos naar verjaardagen, communies, huwelijken, bedrijfsfeesten en private feesten. Warm, kleurrijk en verzorgd, vanaf 30 gasten.",
+      title: "Mexicaanse foodtruck voor jouw feest.",
+      body: "Wij koken, jij geniet.",
       primary: "Vraag een offerte",
-      secondary: "Bel Dos Gringos",
-      stat: "Vanaf 30 genodigden",
-      note: "Pittig of mild? Jij kiest. Wat je altijd krijgt: smaak, sfeer en goesting."
+      secondary: "Bel ons"
     },
-    intro:
-      "Een foodtruck die niet alleen eten brengt, maar ook sfeer. Zonnige Latin energie, comfort food met een Mexicaanse twist en een team dat met plezier jouw feest op smaak brengt.",
     dishes: {
-      eyebrow: "Wat staat er op het menu?",
-      title: "Vier publieksfavorieten, snel geserveerd en makkelijk te delen.",
-      body:
-        "Het menu blijft bewust herkenbaar en flexibel: ideaal voor gasten die graag iets nieuws proeven, maar ook voor wie het liever toegankelijk houdt.",
+      title: "Vier klassiekers.",
+      link: "Bekijk wat we doen",
       items: [
         {
           name: "Tacos",
-          image: "/images/dos-gringos/taco.jpg",
+          image: dishImages.tacos,
           alt: "Tacos van Dos Gringos met verse toppings",
-          text:
-            "Zachte maistortillas, rijkelijk gevuld met vlees, groenten en kaas. Licht, smaakvol en handig geserveerd."
+          short: "Zacht, vers en rijk gevuld.",
+          text: "Zachte maistortillas, rijkelijk gevuld met vlees, groenten en kaas."
         },
         {
           name: "Quesadillas",
-          image: "/images/dos-gringos/quesadilla.jpg",
+          image: dishImages.quesadillas,
           alt: "Goudbruin gebakken quesadilla",
-          text:
-            "Een dubbelgevouwen tortilla met gesmolten kaas en vulling naar keuze. Krokant van buiten, smeuig van binnen."
+          short: "Krokant buiten, smeuig binnen.",
+          text: "Een dubbelgevouwen tortilla met gesmolten kaas en vulling naar keuze."
         },
         {
           name: "Enchiladas",
-          image: "/images/dos-gringos/enchilada.jpg",
+          image: dishImages.enchiladas,
           alt: "Enchiladas met saus en romige kaas",
-          text:
-            "Opgerolde maistortillas met kruidige vulling, saus en romige kaas. Hartig, warm en gul."
+          short: "Warm, hartig en gul.",
+          text: "Opgerolde maistortillas met kruidige vulling, saus en romige kaas."
         },
         {
           name: "Loaded nachos",
-          image: "/images/dos-gringos/nachos.jpg",
+          image: dishImages.nachos,
           alt: "Loaded nachos met kaas, guacamole, salsa en toppings",
-          text:
-            "Knapperige tortillachips met kaas, guacamole, zure room, salsa en toppings. Perfect om te delen."
+          short: "Gemaakt om te delen.",
+          text: "Knapperige tortillachips met kaas, guacamole, zure room en salsa."
         }
       ]
     },
+    spice: "Pittig of mild? Jij kiest.",
     events: {
-      eyebrow: "Voor welke feesten?",
-      title: "Van tuinfeest tot bedrijfsfeest: Dos Gringos past zich aan jouw event aan.",
-      body:
-        "Wij zorgen voor eten, bediening en een unieke sfeer. Jij hoeft alleen je gasten te ontvangen en te genieten.",
+      title: "Voor elk feest.",
       items: [
-        "Private feesten",
         "Verjaardagen",
         "Communies",
         "Huwelijken",
-        "Bedrijfsfeesten"
+        "Bedrijfsfeesten",
+        "Private feesten"
       ]
     },
-    story: {
-      eyebrow: "Wie zijn wij?",
-      title: "Kristof, Ann en een foodtruckdroom met Mexicaanse goesting.",
-      body: [
-        "Kristof is al jaren gepassioneerd door de Mexicaanse keuken. De kleurrijke smaken, het pittige karakter en de warme gastvrijheid van Mexico bleven hem inspireren, eerst gewoon thuis in de keuken voor zijn gezin.",
-        "Een eigen foodtruck bleef lang een droom, tot Ann hem dat laatste duwtje in de rug gaf. Zij geloofde in zijn talent en passie, en samen maakten ze van Dos Gringos een plek waar eten en sfeer samenkomen.",
-        "Vandaag serveren Kristof en Ann met trots tacos, enchiladas, quesadillas en loaded nachos, altijd met een glimlach en een vleugje liefde."
-      ],
-      quote: "Kom langs en proef hun verhaal, hap per hap, recht uit het hart."
+    aboutTeaser: {
+      title: "Kristof & Ann.",
+      body: "Een foodtruckdroom die begon in de eigen keuken.",
+      link: "Lees ons verhaal"
     },
     process: {
-      eyebrow: "Hoe werkt boeken?",
-      title: "Een offerte op maat, zonder gedoe.",
-      stepLabel: "Stap",
+      title: "Zo boek je ons.",
       steps: [
         {
           title: "Vertel ons je plannen",
-          text: "Stuur je datum, locatie, aantal gasten en wensen door."
+          text: "Datum, locatie, aantal gasten en wensen."
         },
         {
-          title: "Wij stellen een setup voor",
-          text: "We denken mee over menu, timing en praktische flow."
+          title: "Wij maken een offerte",
+          text: "Op maat, met menu en timing."
         },
         {
-          title: "Wij brengen de smaak",
-          text: "Dos Gringos komt langs met eten, bediening en sfeer."
+          title: "Wij komen koken",
+          text: "Eten, bediening en sfeer. Jij geniet."
         }
       ]
     },
     cta: {
-      title: "Boek Dos Gringos op jouw feestje.",
-      body:
-        "Mail of bel ons voor een gepersonaliseerde offerte. We luisteren graag naar jouw wensen en maken elk feest op maat.",
+      title: "Plan je feest met ons.",
+      body: "Elke offerte is op maat. Mail of bel, we denken graag mee.",
       primary: "Mail voor offerte",
       secondary: "Bel 0476 79 99 87"
+    },
+    whatWeDo: {
+      meta: {
+        title: "Wat we doen | Dos Gringos",
+        description:
+          "Taco's, quesadilla's, enchiladas en loaded nachos, vers gemaakt op jouw feest. Wij zorgen voor eten, bediening en sfeer, vanaf 30 gasten."
+      },
+      title: "Wat we doen.",
+      intro: "Mexicaanse klassiekers, vers op jouw feest. Wij zorgen voor eten, bediening en sfeer.",
+      menuTitle: "Het menu.",
+      eventsTitle: "Waar we komen."
+    },
+    about: {
+      meta: {
+        title: "Over ons | Dos Gringos",
+        description:
+          "Kristof en Ann over Dos Gringos: een foodtruckdroom met Mexicaanse goesting die begon in de eigen keuken."
+      },
+      title: "Kristof & Ann.",
+      intro: "Het verhaal achter Dos Gringos.",
+      chapters: [
+        {
+          image: "/images/dos-gringos/steam.jpg",
+          alt: "Kristof aan het koken in de foodtruck",
+          text: "Kristof kookt al jaren Mexicaans. Eerst gewoon thuis, voor het gezin."
+        },
+        {
+          image: "/images/dos-gringos/team.jpg",
+          alt: "Kristof en Ann van Dos Gringos",
+          text: "Een eigen foodtruck bleef lang een droom. Tot Ann hem het laatste duwtje gaf."
+        },
+        {
+          image: "/images/dos-gringos/opening.jpg",
+          alt: "Dos Gringos foodtruck tijdens een opening",
+          text: "Nu brengen ze samen hun smaken naar jouw feest. Met een glimlach."
+        }
+      ],
+      quote: "Proef ons verhaal, hap per hap."
     },
     contact: {
       phoneDisplay,
@@ -135,114 +166,138 @@ export const siteContent = {
   en: {
     lang: "en",
     alternate: "NL",
+    paths: {
+      home: "/en",
+      whatWeDo: "/en/what-we-do",
+      about: "/en/about"
+    },
     meta: {
       title: "Dos Gringos | Mexican foodtruck catering for parties and events",
       description:
         "Dos Gringos brings tacos, quesadillas, enchiladas and loaded nachos to birthdays, communions, weddings, company events and private parties from 30 guests."
     },
     nav: {
-      menu: "Menu",
-      events: "Events",
-      story: "Story",
+      whatWeDo: "What we do",
+      about: "About us",
       booking: "Booking",
       contact: "Contact"
     },
     hero: {
-      eyebrow: "Mexican foodtruck for local events",
-      title: "Mexican foodtruck catering for parties and events",
-      body:
-        "Dos Gringos brings tacos, quesadillas, enchiladas and loaded nachos to birthdays, communions, weddings, company events and private parties. Warm, colorful and polished, available from 30 guests.",
+      title: "A Mexican foodtruck for your party.",
+      body: "We cook, you enjoy.",
       primary: "Request a quote",
-      secondary: "Call Dos Gringos",
-      stat: "From 30 guests",
-      note: "Spicy or mild? You choose. What you always get: flavor, atmosphere and genuine enthusiasm."
+      secondary: "Call us"
     },
-    intro:
-      "A foodtruck that brings more than food. Sunny Latin energy, comfort food with a Mexican twist and a team that makes your event feel easy, generous and alive.",
     dishes: {
-      eyebrow: "What is on the menu?",
-      title: "Four crowd favorites, served fast and easy to share.",
-      body:
-        "The menu is intentionally familiar and flexible: ideal for adventurous guests, but approachable enough for everyone at the party.",
+      title: "Four classics.",
+      link: "See what we do",
       items: [
         {
           name: "Tacos",
-          image: "/images/dos-gringos/taco.jpg",
+          image: dishImages.tacos,
           alt: "Dos Gringos tacos with fresh toppings",
-          text:
-            "Soft corn tortillas generously filled with meat, vegetables and cheese. Light, flavorful and served neatly."
+          short: "Soft, fresh and generously filled.",
+          text: "Soft corn tortillas generously filled with meat, vegetables and cheese."
         },
         {
           name: "Quesadillas",
-          image: "/images/dos-gringos/quesadilla.jpg",
+          image: dishImages.quesadillas,
           alt: "Golden baked quesadilla",
-          text:
-            "A folded tortilla with melted cheese and your choice of filling. Crisp outside, creamy inside."
+          short: "Crisp outside, creamy inside.",
+          text: "A folded tortilla with melted cheese and your choice of filling."
         },
         {
           name: "Enchiladas",
-          image: "/images/dos-gringos/enchilada.jpg",
+          image: dishImages.enchiladas,
           alt: "Enchiladas with sauce and creamy cheese",
-          text:
-            "Rolled corn tortillas with a hearty filling, sauce and creamy cheese. Warm, generous and satisfying."
+          short: "Warm, hearty and generous.",
+          text: "Rolled corn tortillas with a spiced filling, sauce and creamy cheese."
         },
         {
           name: "Loaded nachos",
-          image: "/images/dos-gringos/nachos.jpg",
+          image: dishImages.nachos,
           alt: "Loaded nachos with cheese, guacamole, salsa and toppings",
-          text:
-            "Crunchy tortilla chips with cheese, guacamole, sour cream, salsa and toppings. Made for sharing."
+          short: "Made for sharing.",
+          text: "Crunchy tortilla chips with cheese, guacamole, sour cream and salsa."
         }
       ]
     },
+    spice: "Spicy or mild? You choose.",
     events: {
-      eyebrow: "Which events?",
-      title: "From garden parties to company events, Dos Gringos adapts to your crowd.",
-      body:
-        "We take care of food, service and atmosphere. You only need to welcome your guests and enjoy the party.",
+      title: "For every party.",
       items: [
-        "Private parties",
         "Birthdays",
         "Communions",
         "Weddings",
-        "Company events"
+        "Company events",
+        "Private parties"
       ]
     },
-    story: {
-      eyebrow: "Who are we?",
-      title: "Kristof, Ann and a foodtruck dream with Mexican spirit.",
-      body: [
-        "Kristof has been passionate about Mexican cooking for years. The colorful flavors, the lively spice and the warm hospitality of Mexico kept inspiring him, first at home in the kitchen for his family.",
-        "Owning a foodtruck stayed a dream for a long time, until Ann gave him the final push. She believed in his talent and passion, and together they turned Dos Gringos into a place where food and atmosphere meet.",
-        "Today Kristof and Ann proudly serve tacos, enchiladas, quesadillas and loaded nachos, always with a smile and a little love."
-      ],
-      quote: "Taste their story, bite by bite, straight from the heart."
+    aboutTeaser: {
+      title: "Kristof & Ann.",
+      body: "A foodtruck dream that started in their own kitchen.",
+      link: "Read our story"
     },
     process: {
-      eyebrow: "How booking works",
-      title: "A custom quote, without the fuss.",
-      stepLabel: "Step",
+      title: "How to book us.",
       steps: [
         {
           title: "Tell us your plans",
-          text: "Send your date, location, guest count and wishes."
+          text: "Date, location, guest count and wishes."
         },
         {
-          title: "We suggest a setup",
-          text: "We help shape the menu, timing and practical flow."
+          title: "We send a quote",
+          text: "Made to measure, with menu and timing."
         },
         {
-          title: "We bring the flavor",
-          text: "Dos Gringos arrives with food, service and atmosphere."
+          title: "We come and cook",
+          text: "Food, service and atmosphere. You enjoy."
         }
       ]
     },
     cta: {
-      title: "Book Dos Gringos for your event.",
-      body:
-        "Email or call us for a personalized quote. We listen to your wishes and shape every party around your guests.",
+      title: "Plan your party with us.",
+      body: "Every quote is made to measure. Email or call, we are happy to help.",
       primary: "Email for quote",
       secondary: "Call 0476 79 99 87"
+    },
+    whatWeDo: {
+      meta: {
+        title: "What we do | Dos Gringos",
+        description:
+          "Tacos, quesadillas, enchiladas and loaded nachos, made fresh at your party. We take care of food, service and atmosphere, from 30 guests."
+      },
+      title: "What we do.",
+      intro: "Mexican classics, made fresh at your party. We take care of food, service and atmosphere.",
+      menuTitle: "The menu.",
+      eventsTitle: "Where we cook."
+    },
+    about: {
+      meta: {
+        title: "About us | Dos Gringos",
+        description:
+          "Kristof and Ann on Dos Gringos: a foodtruck dream with Mexican spirit that started in their own kitchen."
+      },
+      title: "Kristof & Ann.",
+      intro: "The story behind Dos Gringos.",
+      chapters: [
+        {
+          image: "/images/dos-gringos/steam.jpg",
+          alt: "Kristof cooking in the foodtruck",
+          text: "Kristof has been cooking Mexican food for years. First at home, for the family."
+        },
+        {
+          image: "/images/dos-gringos/team.jpg",
+          alt: "Kristof and Ann of Dos Gringos",
+          text: "A foodtruck of their own stayed a dream for a long time. Until Ann gave him the final push."
+        },
+        {
+          image: "/images/dos-gringos/opening.jpg",
+          alt: "Dos Gringos foodtruck at an opening",
+          text: "Now they bring their flavors to your party together. With a smile."
+        }
+      ],
+      quote: "Taste our story, bite by bite."
     },
     contact: {
       phoneDisplay,

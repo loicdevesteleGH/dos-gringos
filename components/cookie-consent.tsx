@@ -177,7 +177,7 @@ export function CookieConsent() {
       className="fixed inset-x-0 bottom-0 z-40 px-3 pb-3 sm:px-5 sm:pb-5"
       role="dialog"
     >
-      <div className="mx-auto max-w-5xl border border-[#352b20]/18 bg-[#fff7e6] p-4 text-[#241f19] shadow-[0_24px_80px_-28px_rgba(36,31,25,0.62)] sm:p-5">
+      <div className="mx-auto max-w-5xl border border-[#352b20]/[0.18] bg-[#fff7e6] p-4 text-[#241f19] shadow-[0_24px_80px_-28px_rgba(36,31,25,0.62)] sm:p-5">
         <div className="grid gap-4 lg:grid-cols-[1fr_auto] lg:items-start">
           <div>
             <div className="flex items-center gap-3">
@@ -230,7 +230,7 @@ export function CookieConsent() {
             {readStoredConsent() ? (
               <button
                 aria-label={labels.close}
-                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#352b20]/18 transition hover:bg-[#f4c350]/28"
+                className="flex h-10 w-10 items-center justify-center rounded-full border border-[#352b20]/[0.18] transition hover:bg-[#f4c350]/[0.28]"
                 onClick={() => setVisible(false)}
                 type="button"
               >
@@ -241,10 +241,10 @@ export function CookieConsent() {
         </div>
 
         {expanded ? (
-          <div className="mt-5 grid gap-3 border-t border-[#352b20]/12 pt-5">
+          <div className="mt-5 grid gap-3 border-t border-[#352b20]/[0.12] pt-5">
             {categories.map((category) => (
               <label
-                className="grid gap-3 border border-[#352b20]/12 bg-white/60 p-4 sm:grid-cols-[1fr_auto] sm:items-center"
+                className="grid gap-3 border border-[#352b20]/[0.12] bg-white/60 p-4 sm:grid-cols-[1fr_auto] sm:items-center"
                 key={category.key}
               >
                 <span>

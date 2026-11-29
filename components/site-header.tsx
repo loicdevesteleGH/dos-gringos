@@ -2,8 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ChevronDown, Languages, Menu, Phone, X } from "lucide-react";
-import { useState } from "react";
+import { usePathname } from "next/navigation";
+import {
+  AnimatePresence,
+  motion,
+  useMotionValueEvent,
+  useScroll,
+} from "motion/react";
+import { Mail, Menu, X } from "lucide-react";
+import { useEffect, useState } from "react";
 
 import { Button } from "@/components/ui/button";
 import type { Locale, SiteContent } from "@/lib/content";
@@ -12,140 +19,254 @@ import { cn } from "@/lib/utils";
 type SiteHeaderProps = {
   locale: Locale;
   content: SiteContent;
+  /** The same page in the other language. Defaults to the other homepage. */
+  alternateHref?: string;
+  /** Start as a solid bar, for pages that open on a light background. */
+  solid?: boolean;
+  /** Background of the hero under the transparent bar; "light" switches to dark text. */
+  heroTone?: "dark" | "light";
 };
 
-export function SiteHeader({ locale, content }: SiteHeaderProps) {
+const ease = [0.22, 1, 0.36, 1] as const;
+
+export function SiteHeader({
+  locale,
+  content,
+  alternateHref,
+  solid = false,
+  heroTone = "light",
+}: SiteHeaderProps) {
+  const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const [languageOpen, setLanguageOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const [hidden, setHidden] = useState(false);
+  const { scrollY } = useScroll();
+
   const otherLocale = locale === "nl" ? "en" : "nl";
-  const languageLabel = locale.toUpperCase();
+  const otherHref = alternateHref ?? `/${otherLocale}`;
 
   const links = [
-    { href: "#menu", label: content.nav.menu },
-    { href: "#events", label: content.nav.events },
-    { href: "#story", label: content.nav.story },
-    { href: "#booking", label: content.nav.booking },
-    { href: "#contact", label: content.nav.contact }
+    { href: content.paths.whatWeDo, label: content.nav.whatWeDo },
+    { href: content.paths.about, label: content.nav.about },
+    { href: `${content.paths.home}#booking`, label: content.nav.booking },
+    { href: `${content.paths.home}#contact`, label: content.nav.contact },
   ];
 
+  useMotionValueEvent(scrollY, "change", (y) => {
+    const previous = scrollY.getPrevious() ?? 0;
+    setScrolled(y > 24);
+    setHidden(y > previous && y > 160);
+  });
+
+  useEffect(() => {
+    if (!open) return;
+
+    const onKey = (event: KeyboardEvent) => {
+      if (event.key === "Escape") setOpen(false);
+    };
+    const overflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    window.addEventListener("keydown", onKey);
+
+    return () => {
+      document.body.style.overflow = overflow;
+      window.removeEventListener("keydown", onKey);
+    };
+  }, [open]);
+
+  const light = (solid || scrolled) && !open;
+
   return (
-    <header className="fixed left-1/2 top-4 z-30 w-[min(1160px,calc(100%-24px))] -translate-x-1/2">
-      <div className="grid grid-cols-[auto_1fr_auto] items-center gap-3 border border-white/25 bg-[#241f19]/88 px-3 py-2 text-[#fff7e6] shadow-soft backdrop-blur-xl md:gap-5 md:px-4">
-        <Link
-          href={`/${locale}`}
-          className="flex min-w-fit items-center gap-2 font-black"
-          aria-label="Dos Gringos home"
-        >
-          <Image
-            src="/images/dos-gringos/logo.png"
-            alt=""
-            width={48}
-            height={48}
-            className="h-11 w-11 rounded-full border-2 border-[#f4c350] bg-[#f4c350] object-cover"
-            priority
-          />
-          <span className="hidden text-sm uppercase tracking-[0.12em] sm:inline">
-            Dos Gringos
-          </span>
-        </Link>
-
-        <nav className="hidden items-center justify-center gap-6 text-sm font-bold text-white/76 lg:flex">
-          {links.map((link) => (
-            <a
-              className="transition hover:text-[#f4c350]"
-              href={link.href}
-              key={link.href}
-            >
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        <div className="flex items-center justify-end gap-2">
-          <div className="relative hidden sm:block">
-            <button
-              aria-expanded={languageOpen}
-              aria-label="Select language"
-              className="inline-flex min-h-10 items-center gap-2 rounded-full border border-[#f4c350]/75 px-4 text-xs font-black uppercase tracking-[0.14em] text-[#f4c350] transition hover:bg-[#f4c350] hover:text-[#241f19]"
-              onClick={() => setLanguageOpen((value) => !value)}
-              type="button"
-            >
-              <Languages aria-hidden="true" className="h-4 w-4" />
-              {languageLabel}
-              <ChevronDown
-                aria-hidden="true"
-                className={`h-4 w-4 transition ${languageOpen ? "rotate-180" : ""}`}
-              />
-            </button>
-            {languageOpen ? (
-              <div className="absolute right-0 top-[calc(100%+0.5rem)] min-w-36 border border-[#352b20]/14 bg-[#fff7e6] p-1 text-[#241f19] shadow-soft">
-                <Link
-                  className="block rounded-md px-4 py-3 text-sm font-black uppercase tracking-[0.1em] transition hover:bg-[#f4c350]/28"
-                  href="/nl"
-                  onClick={() => setLanguageOpen(false)}
-                >
-                  Nederlands
-                </Link>
-                <Link
-                  className="block rounded-md px-4 py-3 text-sm font-black uppercase tracking-[0.1em] transition hover:bg-[#f4c350]/28"
-                  href="/en"
-                  onClick={() => setLanguageOpen(false)}
-                >
-                  English
-                </Link>
-              </div>
-            ) : null}
-          </div>
-          <Button asChild size="sm" className="hidden md:inline-flex">
-            <a href={content.contact.phoneHref}>
-              <Phone aria-hidden="true" className="h-4 w-4" />
-              {content.contact.phoneDisplay}
-            </a>
-          </Button>
-          <button
-            aria-expanded={open}
-            aria-label="Toggle navigation"
-            className="inline-flex h-11 w-11 items-center justify-center rounded-full border border-white/20 text-white transition hover:border-[#f4c350] lg:hidden"
-            onClick={() => setOpen((value) => !value)}
-            type="button"
-          >
-            {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
-        </div>
-      </div>
-
-      <div
+    <>
+      <motion.header
+        animate={{ y: hidden && !open ? "-100%" : "0%" }}
         className={cn(
-          "mt-2 grid overflow-hidden border border-[#352b20]/15 bg-[#fff7e6] text-[#241f19] shadow-soft transition-all lg:hidden",
-          open ? "max-h-96 opacity-100" : "max-h-0 border-transparent opacity-0"
+          "fixed inset-x-0 top-0 z-30 transition-colors duration-300",
+          light
+            ? "border-b border-[#241f19]/10 bg-[#fff7e6] text-[#241f19]"
+            : cn(
+                "border-b border-transparent",
+                heroTone === "light" && !open
+                  ? "text-[#241f19]"
+                  : "text-[#fff7e6]",
+              ),
         )}
+        transition={{ duration: 0.35, ease }}
       >
-        <nav className="grid gap-1 p-3 text-sm font-black uppercase tracking-[0.08em]">
-          {links.map((link) => (
-            <a
-              className="rounded-md px-3 py-3 transition hover:bg-[#f4c350]/24"
-              href={link.href}
-              key={link.href}
-              onClick={() => setOpen(false)}
-            >
-              {link.label}
-            </a>
-          ))}
+        <div className="content-wrap flex h-16 items-center justify-between gap-6 px-4 sm:px-6 lg:h-20 lg:px-10">
           <Link
-            className="rounded-md px-3 py-3 transition hover:bg-[#f4c350]/24"
-            href={`/${otherLocale}`}
+            aria-label="Dos Gringos home"
+            className="flex items-center"
+            href={content.paths.home}
             onClick={() => setOpen(false)}
           >
-            {content.alternate}
+            <Image
+              src="/images/dos-gringos/logo-mark.png"
+              alt=""
+              width={1132}
+              height={757}
+              className="h-11 w-auto lg:h-14"
+              priority
+              sizes="80px"
+            />
           </Link>
-          <a
-            className="rounded-md bg-[#b23722] px-3 py-3 text-[#fff7e6]"
-            href={content.contact.phoneHref}
+
+          <nav aria-label="Main" className="hidden items-center gap-8 lg:flex">
+            {links.map((link) => {
+              const active = pathname === link.href;
+
+              return (
+                <Link
+                  aria-current={active ? "page" : undefined}
+                  className={cn(
+                    "font-bold underline-offset-8 transition hover:underline hover:decoration-[#f4c350] hover:decoration-[3px]",
+                    active && "underline decoration-[#f4c350] decoration-[3px]",
+                  )}
+                  href={link.href}
+                  key={link.href}
+                >
+                  {link.label}
+                </Link>
+              );
+            })}
+          </nav>
+
+          <div className="flex items-center gap-4">
+            <LanguageSwitch
+              className="hidden sm:flex"
+              locale={locale}
+              otherHref={otherHref}
+            />
+            <Button asChild className="hidden md:inline-flex" size="sm">
+              <a href={content.contact.emailHref}>{content.hero.primary}</a>
+            </Button>
+            <button
+              aria-controls="mobile-menu"
+              aria-expanded={open}
+              aria-label={open ? "Close menu" : "Open menu"}
+              className="-mr-2 inline-flex h-11 w-11 items-center justify-center lg:hidden"
+              onClick={() => setOpen((value) => !value)}
+              type="button"
+            >
+              {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+            </button>
+          </div>
+        </div>
+      </motion.header>
+
+      <AnimatePresence>
+        {open ? (
+          <motion.div
+            animate={{ opacity: 1 }}
+            className="fixed inset-0 z-20 flex flex-col bg-[#241f19] px-4 pb-10 pt-28 text-[#fff7e6] sm:px-6 lg:hidden"
+            exit={{ opacity: 0 }}
+            id="mobile-menu"
+            initial={{ opacity: 0 }}
+            transition={{ duration: 0.25 }}
           >
-            {content.contact.phoneDisplay}
-          </a>
-        </nav>
-      </div>
-    </header>
+            <nav aria-label="Main" className="grid gap-2">
+              {links.map((link, index) => (
+                <motion.div
+                  animate={{ opacity: 1, y: 0 }}
+                  initial={{ opacity: 0, y: 24 }}
+                  key={link.href}
+                  transition={{
+                    duration: 0.5,
+                    ease,
+                    delay: 0.05 + index * 0.05,
+                  }}
+                >
+                  <Link
+                    aria-current={pathname === link.href ? "page" : undefined}
+                    className={cn(
+                      "block text-5xl font-black leading-tight tracking-normal transition hover:text-[#f4c350] sm:text-6xl",
+                      pathname === link.href && "text-[#f4c350]",
+                    )}
+                    href={link.href}
+                    onClick={() => setOpen(false)}
+                  >
+                    {link.label}
+                  </Link>
+                </motion.div>
+              ))}
+            </nav>
+
+            <motion.div
+              animate={{ opacity: 1 }}
+              className="mt-auto grid gap-6"
+              initial={{ opacity: 0 }}
+              transition={{ duration: 0.4, delay: 0.3 }}
+            >
+              <div className="grid gap-1 text-2xl font-black">
+                <a className="w-fit" href={content.contact.phoneHref}>
+                  {content.contact.phoneDisplay}
+                </a>
+                <a className="w-fit break-all" href={content.contact.emailHref}>
+                  {content.contact.email}
+                </a>
+              </div>
+              <div className="flex flex-wrap items-center justify-between gap-4">
+                <Button asChild>
+                  <a href={content.contact.emailHref}>
+                    <Mail aria-hidden="true" className="h-4 w-4" />
+                    {content.hero.primary}
+                  </a>
+                </Button>
+                <LanguageSwitch
+                  locale={locale}
+                  onNavigate={() => setOpen(false)}
+                  otherHref={otherHref}
+                />
+              </div>
+            </motion.div>
+          </motion.div>
+        ) : null}
+      </AnimatePresence>
+    </>
+  );
+}
+
+function LanguageSwitch({
+  locale,
+  otherHref,
+  className,
+  onNavigate,
+}: {
+  locale: Locale;
+  otherHref: string;
+  className?: string;
+  onNavigate?: () => void;
+}) {
+  const names = { nl: "Nederlands", en: "English" } as const;
+
+  return (
+    <div
+      className={cn("flex items-center gap-1 text-sm font-black", className)}
+    >
+      {(["nl", "en"] as const).map((code, index) => (
+        <span className="flex items-center gap-1" key={code}>
+          {index > 0 ? (
+            <span aria-hidden="true" className="opacity-40">
+              /
+            </span>
+          ) : null}
+          {code === locale ? (
+            <span aria-current="true" className="px-1">
+              {code.toUpperCase()}
+            </span>
+          ) : (
+            <Link
+              aria-label={names[code]}
+              className="px-1 opacity-50 transition hover:opacity-100"
+              href={otherHref}
+              hrefLang={code}
+              onClick={onNavigate}
+            >
+              {code.toUpperCase()}
+            </Link>
+          )}
+        </span>
+      ))}
+    </div>
   );
 }

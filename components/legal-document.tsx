@@ -24,7 +24,16 @@ export function LegalDocument({ locale, pageKey }: LegalDocumentProps) {
 
   return (
     <>
-      <SiteHeader content={content} locale={locale} />
+      <SiteHeader
+        solid
+        alternateHref={
+          pageKey === "terms"
+            ? locale === "nl" ? "/en/terms" : "/nl/voorwaarden"
+            : `/${locale === "nl" ? "en" : "nl"}/${pageKey}`
+        }
+        content={content}
+        locale={locale}
+      />
       <main className="min-h-[100dvh] bg-[#fff7e6] px-4 pb-20 pt-32 text-[#241f19] sm:px-6 lg:px-10 lg:pt-40">
         <article className="mx-auto grid w-full max-w-4xl gap-10">
           <div>
@@ -34,10 +43,7 @@ export function LegalDocument({ locale, pageKey }: LegalDocumentProps) {
                 {labels.back}
               </Link>
             </Button>
-            <p className="mt-10 text-xs font-black uppercase tracking-[0.18em] text-[#b23722]">
-              Dos Gringos
-            </p>
-            <h1 className="mt-4 text-5xl font-black leading-none tracking-normal sm:text-6xl">
+            <h1 className="mt-10 text-5xl font-black leading-none tracking-normal sm:text-6xl">
               {page.title}
             </h1>
             <p className="mt-6 max-w-2xl text-lg leading-8 text-[#675b49]">
@@ -54,12 +60,12 @@ export function LegalDocument({ locale, pageKey }: LegalDocumentProps) {
           </div>
 
           <div className="grid gap-5">
-            <div className="border border-[#b23722]/30 bg-[#f4c350]/24 p-5 text-sm font-bold leading-7 text-[#241f19]">
+            <div className="border border-[#b23722]/30 bg-[#f4c350]/[0.24] p-5 text-sm font-bold leading-7 text-[#241f19]">
               {labels.legalNotice}
             </div>
             {page.sections.map((section) => (
               <section
-                className="border border-[#352b20]/14 bg-white/60 p-6 shadow-crisp"
+                className="border border-[#352b20]/[0.14] bg-white/60 p-6 shadow-crisp"
                 key={section.title}
               >
                 <h2 className="text-2xl font-black leading-tight">

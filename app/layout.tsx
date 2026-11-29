@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 
 import { CookieConsent } from "@/components/cookie-consent";
+import { MotionProvider } from "@/components/motion";
 
 import "./globals.css";
 
@@ -23,7 +24,7 @@ export default function RootLayout({
   return (
     <html lang="nl-BE">
       <body>
-        {children}
+        <MotionProvider>{children}</MotionProvider>
         <CookieConsent />
       </body>
     </html>

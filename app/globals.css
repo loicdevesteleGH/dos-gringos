@@ -73,11 +73,63 @@ body::before {
     @apply mx-auto w-full max-w-7xl;
   }
 
-  .eyebrow {
-    @apply text-xs font-black uppercase tracking-[0.18em] text-[#b23722];
-  }
-
   .display {
     @apply text-5xl font-black leading-[0.92] tracking-normal text-[#241f19] sm:text-6xl lg:text-7xl;
+  }
+}
+
+/* Headline words rising from behind a mask on first paint (see RiseText). */
+.rise {
+  display: inline-block;
+  overflow: hidden;
+  padding-bottom: 0.1em;
+  margin-bottom: -0.1em;
+  vertical-align: bottom;
+}
+
+.rise > span {
+  display: inline-block;
+  animation: rise 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: calc(var(--i, 0) * 70ms + 120ms);
+}
+
+.fade-up {
+  animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation-delay: var(--d, 0ms);
+}
+
+.logo-in {
+  animation: logo-in 1.1s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes logo-in {
+  from {
+    opacity: 0;
+    transform: scale(0.92);
+  }
+}
+
+@keyframes rise {
+  from {
+    transform: translateY(110%);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .rise > span,
+  .fade-up,
+  .logo-in {
+    animation: none;
   }
 }
