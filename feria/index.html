@@ -364,7 +364,10 @@ fieldset { border: 0; padding: 0; margin: 0 0 24px; min-width: 0; }
 legend, .lbl { display: block; font-weight: 800; margin-bottom: 10px; }
 .hint { display: block; font-size: .9rem; color: #5a5a52; margin-top: 8px; }
 .row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
-.field { display: grid; align-content: start; }
+.field { display: grid; align-content: start; min-width: 0; }
+/* iOS Safari geeft datumvelden een eigen minimumbreedte en centreert de tekst. */
+input[type="date"] { -webkit-appearance: none; appearance: none; display: block; min-width: 0; max-width: 100%; text-align: left; }
+input[type="date"]::-webkit-date-and-time-value { text-align: left; margin: 0; }
 input[type="text"], input[type="email"], input[type="tel"], input[type="date"], textarea {
   width: 100%; min-height: 50px; padding: 12px 14px; font: inherit; font-size: 1rem; color: var(--ink);
   background: var(--bone); border: 1.5px solid var(--line); border-radius: 10px;
