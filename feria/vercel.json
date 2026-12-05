@@ -1,0 +1,10 @@
+{
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "dos-gringos-redesign.vercel.app" }],
+      "destination": "https://www.dos-gringos.be/:path*",
+      "permanent": false
+    }
+  ]
+}

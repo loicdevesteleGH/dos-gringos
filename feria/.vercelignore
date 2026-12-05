@@ -1,0 +1,8 @@
+# Werkbestanden die niet online horen
+.impeccable
+voorbeelden
+PRODUCT.md
+dos-gringos-dynamisch.html
+.env*
+.vercel
+.gitignore

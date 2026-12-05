@@ -1,0 +1,66 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "buried-raster",
+        "value": "*",
+        "files": [
+          "dos-gringos-dynamisch.html"
+        ],
+        "createdAt": "2026-11-08T21:56:08.672Z",
+        "reason": "Claude decided: the flagged images sit in .reveal wrappers at opacity 0 only until they scroll into view; they fade in to full opacity"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "dos-gringos-dynamisch.html"
+        ],
+        "createdAt": "2026-11-08T21:56:08.693Z",
+        "reason": "Claude decided: hero, truck, book and sheet-bar are full-bleed bands; their content sits in .wrap with a 16-48px side gutter, checked at 375px and desktop"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "dos-gringos-feria.html"
+        ],
+        "createdAt": "2026-11-09T11:45:04.913Z",
+        "reason": "sections are full-bleed bands; content sits in .wrap with a 16-56px gutter"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          "dos-gringos-feria.html"
+        ],
+        "createdAt": "2026-11-09T11:45:04.935Z",
+        "reason": "plank seams, awning stripes and the photo-placeholder hatch are the committed Feria-kraam world material (direction contract)"
+      },
+      {
+        "rule": "nested-cards",
+        "value": "*",
+        "files": [
+          "dos-gringos-feria.html"
+        ],
+        "createdAt": "2026-11-09T11:48:17.079Z",
+        "reason": "the only matches are the round '1 schotel per 3 gasten' stamp on the nacho photo and the +/- stepper control inside the form; neither is a card"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "privacy.html",
+          "cookies.html",
+          "voorwaarden.html",
+          "bedankt.html"
+        ],
+        "createdAt": "2026-11-29T15:29:26.000Z",
+        "reason": "Claude decided: background is the site's logo-derived --bone token (#f4f1ea), the same surface index.html uses for its sheet and cards; legal pages match the brand on purpose"
+      }
+    ]
+  },
+  "buildPath": "comp"
+}

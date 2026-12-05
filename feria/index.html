@@ -1,0 +1,1154 @@
+<!doctype html>
+<html lang="nl-BE">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dos Gringos | Mexicaanse foodtruck voor je feest</title>
+<meta name="description" content="Dos Gringos komt met de foodtruck naar je feest: loaded nacho's bij de apero, daarna taco's, quesadilla's en enchilada's aan de truck. Vraag een offerte op maat aan.">
+<meta name="theme-color" content="#1f403d">
+<link rel="icon" href="logo/logo-skull@small.png">
+<link rel="preload" href="fonts/bungee-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/figtree-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script>document.documentElement.classList.add('js')</script>
+<style>
+@font-face { font-family: 'Bungee'; src: url(fonts/bungee-latin.woff2) format('woff2'); font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Figtree'; src: url(fonts/figtree-latin.woff2) format('woff2'); font-weight: 400 800; font-display: swap; }
+
+:root {
+  /* uit het logo */
+  --teal: #2f5f5b;
+  --night: #1f403d;
+  --sage: #538580;
+  --gold: #f2b13f;
+  --bone: #f4f1ea;
+  --ink: #141414;
+  /* erbij */
+  --chili: #d8462e;
+  --stamp: #b5361f;         /* chili, donker genoeg voor tekst op bone */
+  --sand: #e6dfd1;
+  --line: #cfc6b4;
+  --mist: #d9e6e3;          /* tekst op teal */
+  --bulb-on: #ffe7a3;
+
+  --sign: 'Bungee', 'Arial Black', sans-serif;
+  --text: 'Figtree', system-ui, sans-serif;
+  --gut: clamp(16px, 4vw, 56px);
+  --max: 1280px;
+  --r: 14px;
+  --ease: cubic-bezier(.16, 1, .3, 1);
+  --focus: var(--gold);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+* { margin: 0; }
+html { scroll-behavior: smooth; scroll-padding-top: 96px; -webkit-text-size-adjust: 100%; }
+body {
+  font: 400 1.125rem/1.6 var(--text);
+  color: var(--bone);
+  background: var(--teal);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scrollbar-color: var(--sage) var(--night);
+}
+body.locked { overflow: hidden; }
+img { display: block; max-width: 100%; height: auto; }
+a { color: inherit; text-underline-offset: .2em; text-decoration-thickness: 1px; }
+button { font: inherit; color: inherit; cursor: pointer; }
+::selection { background: var(--gold); color: var(--ink); }
+input, textarea { caret-color: var(--teal); }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+h1, h2, h3, h4 { font-family: var(--sign); font-weight: 400; line-height: 1.04; text-wrap: balance; }
+p { text-wrap: pretty; }
+.wrap { width: min(var(--max), 100% - 2 * var(--gut)); margin-inline: auto; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.skip { position: fixed; left: 12px; top: -80px; z-index: 100; background: var(--gold); color: var(--ink); padding: 12px 18px; border-radius: 10px; font-weight: 700; text-decoration: none; transition: top .2s var(--ease); }
+.skip:focus { top: 12px; }
+
+/* ---------- ticket: de enige marigold actie ---------- */
+.ticket {
+  --notch: 11px;
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  min-height: 56px; padding: 14px 30px;
+  background: var(--gold); color: var(--ink);
+  font: 400 1.125rem/1 var(--sign); letter-spacing: .01em; text-decoration: none; white-space: nowrap;
+  border: 0;
+  -webkit-mask: radial-gradient(circle at 0 50%, #0000 var(--notch), #000 calc(var(--notch) + .5px)) left / 51% 100% no-repeat,
+                radial-gradient(circle at 100% 50%, #0000 var(--notch), #000 calc(var(--notch) + .5px)) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle at 0 50%, #0000 var(--notch), #000 calc(var(--notch) + .5px)) left / 51% 100% no-repeat,
+                radial-gradient(circle at 100% 50%, #0000 var(--notch), #000 calc(var(--notch) + .5px)) right / 51% 100% no-repeat;
+  transition: background-color .2s, transform .2s var(--ease);
+  touch-action: manipulation;
+}
+.ticket::before {
+  content: ""; align-self: stretch; width: 0; margin-right: .3em;
+  border-left: 2px dashed rgb(20 20 20 / .35);
+  order: 2;
+}
+.ticket svg { width: 1.05em; height: 1.05em; order: 3; transition: transform .25s var(--ease); }
+.ticket:hover { background: #f7c35e; }
+.ticket:hover svg { transform: translateX(3px); }
+.ticket:active { transform: scale(.97); }
+.ticket.small { min-height: 46px; padding: 10px 22px; font-size: .95rem; --notch: 9px; }
+.ticket:focus-visible { outline-color: var(--bone); }
+
+.quiet-link { font-weight: 700; color: var(--bone); text-decoration: underline; text-decoration-color: rgb(244 241 234 / .45); }
+.quiet-link:hover { text-decoration-color: currentColor; }
+
+/* ---------- logo ---------- */
+.hero-logo { display: block; }
+.hero-logo img { display: block; width: 100%; height: auto; }
+
+/* ---------- foto volgt ---------- */
+.ph {
+  position: relative; display: grid; place-items: center; align-content: center; gap: 10px;
+  padding: 28px; text-align: center; color: var(--ink);
+  background:
+    repeating-linear-gradient(135deg, rgb(20 20 20 / .045) 0 2px, transparent 2px 14px),
+    var(--sand);
+}
+.ph svg { width: 40px; height: 40px; color: var(--teal); }
+.ph b { font: 400 1.05rem/1.1 var(--sign); letter-spacing: .02em; }
+.ph span { font-size: .95rem; line-height: 1.45; max-width: 34ch; color: #3a3a36; }
+
+/* ---------- kop ---------- */
+.bar {
+  position: fixed; inset: 0 0 auto; z-index: 40;
+  transition: background-color .3s, box-shadow .3s, transform .35s var(--ease);
+}
+.bar .wrap { display: flex; align-items: center; gap: clamp(16px, 2.4vw, 36px); height: 84px; transition: height .3s var(--ease); }
+.bar .mini { display: flex; width: 0; opacity: 0; overflow: hidden; transition: width .3s var(--ease), opacity .2s; }
+.bar .mini img { height: 42px; width: auto; }
+.bar nav { display: flex; gap: clamp(16px, 2.4vw, 32px); }
+.bar nav a { font-weight: 700; font-size: 1.02rem; text-decoration: none; padding: 10px 0; position: relative; }
+.bar nav a::after { content: ""; position: absolute; left: 0; right: 0; bottom: 4px; height: 2px; background: var(--bone); transform: scaleX(0); transform-origin: left; transition: transform .3s var(--ease); }
+.bar nav a:hover::after, .bar nav a[aria-current]::after { transform: scaleX(1); }
+.bar .ticket { margin-left: auto; }
+.bar.scrolled { background: rgb(31 64 61 / .97); box-shadow: 0 10px 30px -18px rgb(0 0 0 / .6); }
+.bar.scrolled .wrap { height: 68px; }
+.bar.scrolled .mini { width: 60px; opacity: 1; }
+.bar.hide { transform: translateY(-100%); }
+@media (max-width: 720px) {
+  .bar nav { display: none; }
+  .bar .mini { width: 60px; opacity: 1; }
+  .bar .wrap { height: 68px; }
+}
+
+/* ---------- kraamfront (hero) ---------- */
+.front {
+  position: relative;
+  padding: 12px 0 0;
+  overflow: clip;
+}
+.front .hero-logo { width: min(380px, 70vw); margin: 0 auto; position: relative; z-index: 1; }
+.front-grid {
+  display: grid; grid-template-columns: 1.08fr 1fr; gap: clamp(28px, 4.5vw, 72px); align-items: center;
+  padding: clamp(28px, 4vh, 48px) 0 clamp(96px, 12vh, 132px);
+}
+.hatch { position: relative; }
+.hatch-frame {
+  border: 14px solid var(--bone); border-radius: 6px; overflow: hidden;
+  box-shadow: inset 0 0 0 2px var(--ink), 0 30px 50px -28px rgb(0 0 0 / .7);
+  aspect-ratio: 5 / 4;
+}
+.hatch-frame .ph { height: 100%; }
+.hatch-photo { position: relative; height: 100%; }
+.hatch-photo img { width: 100%; height: 100%; object-fit: cover; object-position: 30% 50%; }
+.hatch-photo figcaption { position: absolute; left: 12px; bottom: 12px; right: 12px; width: fit-content; padding: 6px 10px; border-radius: 6px; background: rgb(20 20 20 / .82); color: var(--bone); font-size: .85rem; font-weight: 600; line-height: 1.35; }
+.pitch h1 { font-size: clamp(2.35rem, 4.6vw, 4.5rem); color: var(--bone); }
+.pitch .lead { margin: 22px 0 32px; font-size: clamp(1.1rem, 1.5vw, 1.3rem); color: var(--mist); max-width: 32ch; }
+.act { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 22px; }
+.act .ticket { min-height: 64px; padding-inline: 36px; font-size: 1.3rem; --notch: 13px; }
+.act .call { font-weight: 600; color: var(--mist); }
+.act .call a { font-weight: 800; color: var(--bone); text-decoration: none; border-bottom: 2px solid rgb(244 241 234 / .35); }
+.act .call a:hover { border-color: var(--bone); }
+
+/* binnenkomst: één moment */
+.js .pitch > * { opacity: 0; transform: translateY(14px); }
+.js .ready .pitch > * { opacity: 1; transform: none; transition: opacity .7s var(--ease), transform .7s var(--ease); }
+.js .ready .pitch > :nth-child(2) { transition-delay: .12s; }
+.js .ready .pitch > :nth-child(3) { transition-delay: .22s; }
+
+/* ---------- tickets onder het luik ---------- */
+.stubs { position: relative; z-index: 3; margin-top: calc(-1 * clamp(64px, 9vh, 92px)); }
+.stubs ol { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: clamp(10px, 1.6vw, 20px); }
+.stub {
+  display: grid; grid-template-columns: 72px 1fr; align-items: center; gap: 14px;
+  padding: 14px 16px; min-height: 100px;
+  background: var(--bone); color: var(--ink); text-decoration: none;
+  border-radius: 10px;
+  background-image: radial-gradient(circle at 50% 0, var(--teal) 5px, transparent 5.5px);
+  background-size: 18px 10px; background-repeat: repeat-x; background-position: 4px 0;
+  box-shadow: 0 18px 30px -20px rgb(0 0 0 / .65);
+  transition: transform .3s var(--ease), box-shadow .3s;
+}
+.stub:hover { transform: translateY(-4px); box-shadow: 0 24px 34px -20px rgb(0 0 0 / .7); }
+.stub img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; outline: 1px solid rgb(0 0 0 / .1); outline-offset: -1px; }
+.stub b { display: block; font: 400 1.05rem/1.1 var(--sign); }
+.stub span { display: block; font-size: .92rem; color: #4a4a44; margin-top: 4px; }
+
+/* ---------- secties ---------- */
+section { position: relative; }
+.sec { padding: clamp(80px, 11vw, 140px) 0; }
+.sec-head { display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; margin-bottom: clamp(36px, 5vw, 64px); }
+.sec-head h2 { font-size: clamp(2.2rem, 5vw, 4rem); }
+.sec-head p { color: var(--mist); max-width: 46ch; font-size: 1.15rem; }
+
+/* borden */
+.board-card {
+  background: var(--bone); color: var(--ink);
+  border-radius: var(--r);
+  box-shadow: 0 2px 0 rgb(0 0 0 / .08), 0 26px 44px -30px rgb(0 0 0 / .75);
+}
+
+/* apero */
+.apero { display: grid; grid-template-columns: 1.1fr 1fr; overflow: hidden; }
+.apero figure { position: relative; min-height: 100%; }
+.apero figure img { width: 100%; height: 100%; object-fit: cover; }
+.apero-copy { padding: clamp(28px, 4vw, 56px); display: flex; flex-direction: column; gap: 18px; }
+.apero-copy h3 { font-size: clamp(1.7rem, 2.8vw, 2.5rem); }
+.toppings { list-style: none; padding: 0; display: grid; grid-template-columns: 1fr 1fr; border-top: 1px solid var(--line); }
+.toppings li { padding: 12px 0; border-bottom: 1px solid var(--line); font-weight: 600; }
+.toppings li:nth-child(odd) { padding-right: 16px; }
+.stamp {
+  position: absolute; right: 18px; bottom: 18px;
+  display: grid; place-items: center; text-align: center;
+  width: 118px; height: 118px; border-radius: 50%;
+  border: 3px solid var(--stamp); color: var(--stamp); background: rgb(244 241 234 / .94);
+  font: 400 .8rem/1.15 var(--sign);
+  box-shadow: inset 0 0 0 5px rgb(244 241 234 / .92), inset 0 0 0 6px var(--stamp);
+}
+.stamp b { display: block; font-size: 2rem; line-height: 1; }
+
+.then { margin: clamp(56px, 7vw, 88px) 0 clamp(28px, 3vw, 40px); display: grid; grid-template-columns: 1fr 1fr; gap: 24px 64px; align-items: end; }
+.then h3 { font-size: clamp(1.8rem, 3.6vw, 3rem); color: var(--bone); }
+.then p { color: var(--mist); max-width: 46ch; }
+
+/* menuwand */
+.hboard { background: var(--bone); color: var(--ink); border-radius: 6px; overflow: hidden; box-shadow: 0 2px 0 rgb(0 0 0 / .08), 0 26px 44px -30px rgb(0 0 0 / .75); display: flex; flex-direction: column; }
+.hboard-head { position: relative; background: var(--ink); color: var(--bone); padding: 18px 24px 26px; }
+.hboard-head::after {
+  content: ""; position: absolute; left: 14px; right: 14px; bottom: 7px; height: 9px;
+  background: radial-gradient(circle, var(--bulb-on) 0 3.2px, transparent 3.8px) 0 50% / 18px 9px;
+  background-repeat: space no-repeat;
+  filter: drop-shadow(0 0 3px rgb(255 213 107 / .7));
+}
+.hboard-head h3, .hboard-head h4 { font-size: clamp(1.4rem, 2vw, 1.7rem); }
+.wall { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(14px, 1.8vw, 24px); }
+.menu-board { scroll-margin-top: 100px; }
+.menu-board.taco { grid-column: 1 / -1; }
+.mb-body { padding: 22px 24px 26px; display: flex; flex-direction: column; flex: 1; }
+.inset { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; border: 3px solid var(--ink); border-radius: 4px; }
+.taco .mb-body { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.3fr); grid-template-rows: auto 1fr; column-gap: clamp(20px, 2.6vw, 36px); }
+.taco .inset { grid-row: 1 / span 2; height: 100%; min-height: 300px; aspect-ratio: auto; }
+.taco .mb-body > p { margin-top: 0; }
+.taco .items { display: grid; grid-template-columns: 1fr 1fr; column-gap: 28px; align-content: start; }
+.mb-body > p { margin-top: 14px; font-size: 1rem; color: #3d3d38; }
+.items { list-style: none; padding: 0; margin-top: 16px; border-top: 2px solid var(--ink); }
+.items li { padding: 12px 0; border-bottom: 1px solid var(--line); }
+.items .top { display: flex; align-items: baseline; gap: 8px; }
+.items .top b { font-weight: 800; }
+.items p { font-size: .95rem; color: #4a4a44; margin-top: 3px; line-height: 1.45; }
+.wall-cta { margin-top: clamp(28px, 3.5vw, 44px); display: flex; flex-wrap: wrap; align-items: center; gap: 16px 28px; }
+.wall-cta p { color: var(--mist); max-width: 52ch; }
+#aanbod { padding-bottom: clamp(72px, 8vw, 104px); }
+
+/* ---------- goed om te weten ---------- */
+.know { background: var(--night); }
+.know-grid { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(40px, 6vw, 96px); }
+.know-grid { align-items: stretch; }
+.know .mb-body { padding-top: 6px; }
+.facts { display: grid; }
+.facts > div { display: grid; grid-template-columns: minmax(130px, .8fr) 1.4fr; gap: 4px 20px; padding: 16px 0; border-bottom: 1px solid var(--line); }
+.facts > div:last-child { border-bottom: 0; }
+.facts dt { font-weight: 800; }
+.facts dd { color: #3d3d38; }
+
+/* ---------- wie zijn wij ---------- */
+.story { display: grid; grid-template-columns: 1fr 1.05fr; overflow: hidden; }
+.story figure { position: relative; }
+.story figure img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 18%; }
+.story-copy { padding: clamp(28px, 4.5vw, 64px); }
+.story-copy h2 { font-size: clamp(2rem, 4vw, 3.2rem); margin-bottom: 22px; }
+.story-copy p { color: #2f2f2b; max-width: 62ch; }
+.story-copy p + p { margin-top: 16px; }
+.story-cta { margin-top: clamp(32px, 4vw, 48px); }
+.story-social { margin-top: clamp(36px, 5vw, 56px); padding-top: clamp(28px, 4vw, 40px); border-top: 1px solid rgb(244 241 234 / .16); }
+.social-lead { font-weight: 600; color: var(--mist); margin-bottom: 18px; text-align: center; }
+.socials { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; justify-content: center; gap: 20px clamp(28px, 5vw, 56px); }
+.socials a { display: flex; align-items: center; gap: 14px; color: var(--bone); text-decoration: none; }
+.socials .logo { flex: none; width: 52px; height: 52px; filter: drop-shadow(0 8px 14px rgb(0 0 0 / .28)); transition: transform .35s var(--ease); }
+.socials .txt { display: grid; gap: 3px; }
+.socials b { font-family: var(--sign); font-weight: 400; font-size: 1.2rem; letter-spacing: .01em; line-height: 1.1; width: fit-content; background: linear-gradient(var(--gold), var(--gold)) 0 100% / 0 2px no-repeat; padding-bottom: 3px; transition: background-size .3s var(--ease), color .25s; }
+.socials small { color: var(--mist); font-size: .92rem; font-weight: 600; }
+.socials a:hover .logo { transform: translateY(-3px) rotate(-8deg) scale(1.08); }
+.socials a:hover b { color: var(--gold); background-size: 100% 2px; }
+@media (max-width: 620px) { .socials { flex-direction: column; width: fit-content; margin-inline: auto; } }
+@media (prefers-reduced-motion: reduce) { .socials .logo, .socials b { transition: none; } .socials a:hover .logo { transform: none; } }
+
+/* ---------- voet ---------- */
+footer { background: var(--ink); color: var(--mist); padding: 56px 0 32px; }
+.foot { display: grid; grid-template-columns: auto 1fr auto; gap: 32px 56px; align-items: center; }
+.foot img { width: 200px; height: auto; }
+.foot nav, .foot .reach { display: flex; flex-wrap: wrap; gap: 8px 26px; }
+.foot nav a, .foot .reach a { text-decoration: none; font-weight: 700; color: var(--bone); padding: 6px 0; }
+.foot nav a:hover, .foot .reach a:hover { text-decoration: underline; }
+.legal-links { display: flex; gap: 18px; }
+.legal-links a { color: var(--bone); font-weight: 700; text-decoration: none; }
+.legal-links a:hover { text-decoration: underline; }
+.legal { margin-top: 40px; padding-top: 22px; border-top: 1px solid rgb(244 241 234 / .14); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; font-size: .9rem; }
+
+/* ---------- offerte (aparte pagina) ---------- */
+.sheet {
+  position: fixed; inset: 0; z-index: 60;
+  background: var(--bone); color: var(--ink);
+  overflow-y: auto; overscroll-behavior: contain;
+  visibility: hidden; opacity: 0; transform: translateY(24px);
+  transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s .45s;
+  --focus: var(--teal);
+}
+.sheet.open { visibility: visible; opacity: 1; transform: none; transition: opacity .35s var(--ease), transform .45s var(--ease), visibility 0s; }
+.sheet-bar { position: sticky; top: 0; z-index: 2; background: var(--night); color: var(--bone); --focus: var(--gold); }
+.sheet-bar .wrap { display: flex; align-items: center; justify-content: space-between; height: 68px; }
+.sheet-bar img { height: 44px; width: auto; }
+.sheet-close { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; font-weight: 700; padding: 10px 4px; }
+.sheet-close svg { width: 20px; height: 20px; }
+.sheet-close:hover span { text-decoration: underline; }
+.sheet-body { padding: clamp(32px, 5vw, 64px) 0 96px; }
+.sheet-head h2 { font-size: clamp(2rem, 4.6vw, 3.4rem); }
+.sheet-head p { margin-top: 12px; color: #3d3d38; max-width: 76ch; text-wrap: pretty; }
+
+/* stappen als tickets */
+.progress { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 32px 0 28px; }
+.progress button {
+  --notch: 9px;
+  position: relative; width: 100%; display: flex; align-items: center; gap: 12px; min-height: 58px; padding: 10px 18px;
+  background: var(--sand); color: var(--ink); border: 0; text-align: left;
+  -webkit-mask: radial-gradient(circle at 0 50%, #0000 var(--notch), #000 calc(var(--notch) + .5px)) left / 51% 100% no-repeat,
+                radial-gradient(circle at 100% 50%, #0000 var(--notch), #000 calc(var(--notch) + .5px)) right / 51% 100% no-repeat;
+          mask: radial-gradient(circle at 0 50%, #0000 var(--notch), #000 calc(var(--notch) + .5px)) left / 51% 100% no-repeat,
+                radial-gradient(circle at 100% 50%, #0000 var(--notch), #000 calc(var(--notch) + .5px)) right / 51% 100% no-repeat;
+  transition: background-color .25s;
+}
+.progress button:hover { background-color: #ddd5c4; }
+.progress .n { font: 400 1.05rem/1 var(--sign); padding-right: 12px; align-self: stretch; display: grid; place-items: center; border-right: 2px dashed rgb(20 20 20 / .25); }
+.progress .ok { display: none; }
+.progress .l { font-weight: 700; font-size: .98rem; }
+.progress li.now button { background-color: var(--teal); color: var(--bone); }
+.progress li.now .n { border-right-color: rgb(244 241 234 / .4); }
+.progress li.done button { background-color: #efe9dc; }
+.progress .l { min-width: 0; line-height: 1.2; }
+.progress li.done button::after {
+  content: "OK"; flex: none; margin-left: auto;
+  font: 400 .78rem/1 var(--sign); color: var(--stamp); border: 2px solid var(--stamp); border-radius: 4px; padding: 5px 7px;
+  animation: stamp .35s var(--ease);
+}
+@keyframes stamp { from { scale: 1.6; opacity: 0; } to { scale: 1; opacity: 1; } }
+
+.flow { display: grid; grid-template-columns: minmax(0, 1fr) 340px; gap: 28px; align-items: start; }
+.flow.at-end { grid-template-columns: minmax(0, 1fr); }
+.flow.at-end .recap { display: none; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: var(--r); padding: clamp(22px, 3.4vw, 40px); }
+.step h3 { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.step h3:focus { outline: none; }
+.step-intro { color: #4a4a44; margin: 8px 0 22px; }
+.step.enter { animation: step-in .45s var(--ease); }
+.step.enter.from-left { animation-name: step-in-left; }
+@keyframes step-in { from { opacity: 0; transform: translateX(18px); } }
+@keyframes step-in-left { from { opacity: 0; transform: translateX(-18px); } }
+fieldset { border: 0; padding: 0; margin: 0 0 24px; min-width: 0; }
+legend, .lbl { display: block; font-weight: 800; margin-bottom: 10px; }
+.hint { display: block; font-size: .9rem; color: #5a5a52; margin-top: 8px; }
+.row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 24px; }
+.field { display: grid; align-content: start; }
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], textarea {
+  width: 100%; min-height: 50px; padding: 12px 14px; font: inherit; font-size: 1rem; color: var(--ink);
+  background: var(--bone); border: 1.5px solid var(--line); border-radius: 10px;
+  transition: border-color .2s, box-shadow .2s;
+}
+textarea { min-height: 110px; resize: vertical; }
+input:hover, textarea:hover { border-color: #b3a991; }
+input:focus-visible, textarea:focus-visible { outline: none; border-color: var(--teal); box-shadow: 0 0 0 3px rgb(47 95 91 / .25); }
+input[aria-invalid="true"] { border-color: var(--chili); }
+::placeholder { color: #77776d; }
+.err { color: #b3341f; font-weight: 600; font-size: .95rem; margin-top: 8px; }
+
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chips input { position: absolute; opacity: 0; pointer-events: none; }
+.chips label {
+  display: inline-flex; align-items: center; min-height: 46px; padding: 10px 18px; border-radius: 999px;
+  border: 1.5px solid var(--line); background: var(--bone); font-weight: 700; font-size: .98rem; cursor: pointer;
+  transition: background-color .2s, border-color .2s, color .2s; touch-action: manipulation;
+}
+.chips label:hover { border-color: var(--teal); }
+.chips label:active { transform: scale(.97); }
+.chips input:checked + label { background: var(--teal); border-color: var(--teal); color: var(--bone); }
+.chips input:focus-visible + label { outline: 3px solid var(--teal); outline-offset: 2px; }
+.chips.small label { font-size: .92rem; min-height: 42px; }
+/* afvinklijst: zichtbaar vakje, zodat duidelijk is dat je meerdere kan aanduiden */
+.chips.checks label { gap: 10px; padding-left: 12px; border-radius: 12px; }
+.chips.checks label::before {
+  content: ""; flex: none; width: 22px; height: 22px; border-radius: 6px;
+  border: 1.5px solid #a99f8a; background: #fff center / 15px no-repeat;
+  transition: background-color .2s, border-color .2s;
+}
+.chips.checks input:checked + label { background: #e9f0ee; border-color: var(--teal); color: var(--ink); }
+.chips.checks input:checked + label::before {
+  background-color: var(--teal); border-color: var(--teal);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12.5 4.5 4.5L19 7.5'/%3E%3C/svg%3E");
+}
+
+.stepper { display: inline-flex; align-items: center; border: 1.5px solid var(--line); border-radius: 12px; overflow: hidden; background: var(--bone); }
+.stepper button { width: 52px; height: 52px; display: grid; place-items: center; background: none; border: 0; touch-action: manipulation; }
+.stepper button:hover:not(:disabled) { background: var(--sand); }
+.stepper button:active:not(:disabled) { background: var(--line); }
+.stepper button:disabled { opacity: .35; cursor: not-allowed; }
+.stepper svg { width: 20px; height: 20px; }
+.stepper output { min-width: 64px; text-align: center; font: 400 1.4rem/1 var(--sign); font-variant-numeric: tabular-nums; }
+
+.switch { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 16px 18px; margin-bottom: 20px; border-radius: 12px; background: var(--bone); border: 1.5px solid var(--line); cursor: pointer; }
+.switch b { display: block; }
+.switch small { display: block; color: #5a5a52; font-size: .9rem; }
+.switch input { appearance: none; flex: none; width: 52px; height: 30px; border-radius: 999px; background: #c8bfae; position: relative; cursor: pointer; transition: background-color .2s; }
+.switch input::after { content: ""; position: absolute; top: 3px; left: 3px; width: 24px; height: 24px; border-radius: 50%; background: #fff; box-shadow: 0 1px 3px rgb(0 0 0 / .3); transition: transform .25s var(--ease); }
+.switch input:checked { background: var(--teal); }
+.switch input:checked::after { transform: translateX(22px); }
+
+.tally { display: grid; grid-template-columns: 1fr 1fr; margin: 4px 0 24px; border-block: 2px solid var(--ink); }
+.tally > div { padding: 14px 0; }
+.tally > div + div { padding-left: 18px; border-left: 1px solid var(--line); }
+.tally b { display: block; font: 400 1.8rem/1 var(--sign); font-variant-numeric: tabular-nums; color: var(--teal); }
+.tally span { font-size: .92rem; color: #4a4a44; }
+.tally .off { opacity: .45; }
+.pop { animation: pop .35s var(--ease); }
+@keyframes pop { 40% { transform: scale(1.12); } }
+
+.pick-group + .pick-group { margin-top: 18px; }
+.pick-label { font: 400 .95rem/1 var(--sign); margin: 14px 0 10px; color: var(--teal); }
+.pick-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 10px; }
+.pick-grid input { position: absolute; opacity: 0; pointer-events: none; }
+.pick-grid label { position: relative; display: grid; gap: 4px; padding: 14px 44px 14px 14px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--bone); cursor: pointer; transition: border-color .2s, background-color .2s; touch-action: manipulation; }
+.pick-grid label:hover { border-color: var(--teal); }
+.pick-grid label:active { transform: scale(.985); }
+.pk-top { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 10px; }
+.pk-desc { font-size: .9rem; color: #4a4a44; line-height: 1.4; }
+.pk-box { position: absolute; top: 14px; right: 14px; width: 22px; height: 22px; border-radius: 6px; border: 1.5px solid #a99f8a; display: grid; place-items: center; color: transparent; background: #fff; }
+.pk-box svg { width: 15px; height: 15px; }
+.pick-grid input:checked + label { border-color: var(--teal); background: #e9f0ee; }
+.pick-grid input:checked + label .pk-box { background: var(--teal); border-color: var(--teal); color: #fff; }
+.pick-grid input:focus-visible + label { outline: 3px solid var(--teal); outline-offset: 2px; }
+
+.gen { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .35s var(--ease); }
+.gen > div { overflow: hidden; }
+.gen.open { grid-template-rows: 1fr; }
+.other-field { padding: 16px 2px 2px; }
+.gen-inner { margin-top: 12px; padding-top: 12px; border-top: 1px dashed var(--line); font-size: .95rem; color: #3d3d38; }
+
+.review { display: grid; margin-bottom: 26px; border-top: 2px solid var(--ink); }
+.review > div { display: grid; grid-template-columns: 150px 1fr auto; gap: 4px 16px; align-items: baseline; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.review dt { font-weight: 800; }
+.review dd.empty, .recap dd.empty { color: #77776d; font-style: italic; }
+.linkbtn { background: none; border: 0; padding: 6px 2px; font-weight: 700; color: var(--teal); text-decoration: underline; text-underline-offset: .2em; }
+.linkbtn:hover { color: var(--ink); }
+.privacy-note { margin: 4px 0 16px; font-size: .92rem; color: #4a4a44; }
+.privacy-note a { color: var(--teal); font-weight: 700; }
+.hp { position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden; }
+.next[disabled] { opacity: .7; cursor: progress; }
+
+.step-nav { position: sticky; bottom: 0; display: flex; justify-content: space-between; align-items: center; gap: 12px; margin: 28px calc(-1 * clamp(22px, 3.4vw, 40px)) calc(-1 * clamp(22px, 3.4vw, 40px)); padding: 16px clamp(22px, 3.4vw, 40px); background: #fff; border-top: 1px solid var(--line); border-radius: 0 0 var(--r) var(--r); }
+.back { display: inline-flex; align-items: center; gap: 8px; background: none; border: 0; font-weight: 700; padding: 12px 6px; }
+.back svg { width: 20px; height: 20px; }
+.back.is-hidden { visibility: hidden; }
+.next { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 12px 24px; border: 0; border-radius: 10px; background: var(--ink); color: var(--bone); font-weight: 800; white-space: nowrap; transition: background-color .2s, transform .2s var(--ease); touch-action: manipulation; }
+.next:hover { background: #2b2b2b; }
+.next:active { transform: scale(.97); }
+.next svg { width: 20px; height: 20px; }
+.next.send { background: var(--gold); color: var(--ink); font-family: var(--sign); font-weight: 400; }
+.next.send:hover { background: #f7c35e; }
+
+.recap { position: sticky; top: 92px; background: var(--night); color: var(--bone); border-radius: var(--r); padding: 26px; --focus: var(--gold); }
+.recap h3 { font-size: 1.3rem; margin-bottom: 14px; }
+.recap dl > div { display: grid; grid-template-columns: 110px 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid rgb(244 241 234 / .14); font-size: .95rem; }
+.recap dt { color: var(--mist); }
+.recap dd.empty { color: #9fb7b2; }
+.recap-contact { margin-top: 18px; font-size: .95rem; color: var(--mist); }
+.recap-contact a { color: var(--bone); font-weight: 700; }
+
+/* ---------- smal ---------- */
+@media (max-width: 960px) {
+  .front-grid { grid-template-columns: 1fr; padding-bottom: 100px; }
+  .hatch { order: 2; }
+  .stubs ol { grid-template-columns: 1fr 1fr; }
+  .sec-head, .then { grid-template-columns: 1fr; }
+  .apero, .story { grid-template-columns: 1fr; }
+  .apero figure { aspect-ratio: 4 / 3; }
+  .story figure { aspect-ratio: 2 / 1; }
+  .wall { grid-template-columns: 1fr 1fr; }
+  .taco .mb-body { display: flex; }
+  .taco .inset { height: auto; min-height: 0; aspect-ratio: 16 / 9; }
+  .taco .mb-body > p { margin-top: 14px; }
+  .know-grid { grid-template-columns: 1fr; }
+  .flow { grid-template-columns: 1fr; }
+  .recap { display: none; }
+  .foot { grid-template-columns: 1fr; justify-items: start; }
+}
+@media (max-width: 1100px) and (min-width: 621px) {
+  .progress button { padding-inline: 14px; gap: 10px; }
+  .progress .l { font-size: .9rem; }
+}
+@media (max-width: 620px) {
+  body { font-size: 1.0625rem; }
+  .front .hero-logo { width: min(300px, 76vw); }
+  .front-grid { padding-top: 24px; gap: 28px; }
+  .act .ticket { width: 100%; }
+  .stubs ol { grid-template-columns: 1fr 1fr; }
+  .stub { grid-template-columns: 1fr; gap: 10px; padding: 16px 12px 14px; }
+  .stub img { width: 100%; height: 84px; }
+  .stub b { font-size: .95rem; }
+  .wall { grid-template-columns: 1fr; }
+  .taco .items { grid-template-columns: 1fr; }
+  .toppings { grid-template-columns: 1fr; }
+  .facts > div { grid-template-columns: 1fr; }
+  .row { grid-template-columns: 1fr; }
+  .progress { grid-template-columns: repeat(4, 1fr); gap: 6px; }
+  .progress button { justify-content: center; padding: 8px 4px; min-height: 50px; --notch: 7px; }
+  .progress .n { border: 0; padding: 0; }
+  .progress .l { display: none; }
+  .progress li.done .n { display: none; }
+  .progress li.done button::after { margin: 0; font-size: .7rem; padding: 4px 5px; }
+  .review > div { grid-template-columns: 1fr auto; }
+  .review dd { grid-column: 1; }
+  .review .linkbtn { grid-row: 1 / span 2; grid-column: 2; }
+  .next .to { display: none; }
+  .tally { grid-template-columns: 1fr; }
+  .tally > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); }
+}
+
+@media (max-width: 720px) {
+  .front { padding-top: 76px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-delay: 0s !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+  .js .pitch > * { opacity: 1; transform: none; }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .bar.scrolled { background: var(--night); }
+}
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Naar de inhoud</a>
+
+<header class="bar" id="bar">
+  <div class="wrap">
+    <a class="mini" href="#top" aria-label="Dos Gringos, naar boven"><img src="logo/logo-skull@small.png" width="170" height="120" alt=""></a>
+    <nav aria-label="Hoofdmenu">
+      <a href="#aanbod">Ons aanbod</a>
+      <a href="#verhaal">Wie zijn wij?</a>
+    </nav>
+    <a class="ticket small" href="#offerte">Vraag een offerte</a>
+  </div>
+</header>
+
+<main id="top">
+  <span id="main" tabindex="-1"></span>
+
+  <!-- KRAAMFRONT -->
+  <section class="front" aria-labelledby="hero-title">
+    <div class="hero-logo">
+      <img src="logo/logo-hero.png" width="443" height="301" alt="Dos Gringos" fetchpriority="high" decoding="async">
+    </div>
+
+    <div class="wrap front-grid">
+      <div class="hatch">
+        <div class="hatch-frame">
+          <figure class="hatch-photo">
+            <img src="photos/truck-1600.jpg" srcset="photos/truck-800.jpg 800w, photos/truck-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 50vw" width="1600" height="800" alt="Gasten op een avondfeest onder lichtslingers, met de foodtruck links" fetchpriority="high" decoding="async">
+            <figcaption>Tijdelijke foto, een betere foto van de truck volgt.</figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <div class="pitch">
+        <h1 id="hero-title">Mexicaans feest, recht uit onze foodtruck</h1>
+        <p class="lead">Loaded nacho's bij de apero, daarna aanschuiven aan de truck voor taco's, quesadilla's en enchilada's. Wij komen naar jou.</p>
+        <div class="act">
+          <a class="ticket" href="#offerte">Vraag een offerte<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          <span class="call">of bel <a href="tel:+32476799987">0476 79 99 87</a></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <nav class="stubs" aria-label="Op het menu">
+    <div class="wrap">
+      <ol>
+        <li><a class="stub" href="#apero"><img src="photos/nachos-800.jpg" width="800" height="600" alt="" loading="lazy"><span><b>Loaded nacho's</b><span>Bij de apero</span></span></a></li>
+        <li><a class="stub" href="#tacos"><img src="photos/taco-800.jpg" width="800" height="600" alt="" loading="lazy"><span><b>Taco's</b><span>Aan de truck</span></span></a></li>
+        <li><a class="stub" href="#quesadillas"><img src="photos/quesadilla-800.jpg" width="800" height="600" alt="" loading="lazy"><span><b>Quesadilla's</b><span>Aan de truck</span></span></a></li>
+        <li><a class="stub" href="#enchiladas"><img src="photos/enchilada-800.jpg" width="800" height="600" alt="" loading="lazy"><span><b>Enchilada's</b><span>Aan de truck</span></span></a></li>
+      </ol>
+    </div>
+  </nav>
+
+  <!-- AANBOD -->
+  <section class="sec" id="aanbod" data-nav="aanbod" aria-labelledby="aanbod-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="aanbod-title">Ons aanbod</h2>
+        <p>Wij toveren je feest om tot een smaakvolle Mexicaanse beleving: eerst samen de apero, daarna schuift iedereen aan bij de truck. Van jong tot oud, van avontuurlijke eters tot wie het liever rustig houdt, iedereen zal smullen.</p>
+      </div>
+
+      <article class="board-card apero" id="apero" aria-labelledby="apero-title">
+        <figure>
+          <img src="photos/nachos-1600.jpg" srcset="photos/nachos-800.jpg 800w, photos/nachos-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 52vw" width="1600" height="1200" alt="Schotel loaded nacho's met chili con carne, kaassaus, guacamole en salsa" loading="lazy" decoding="async">
+          <div class="stamp" aria-hidden="true"><span><b>1</b>schotel per<br>3 gasten</span></div>
+        </figure>
+        <div class="apero-copy">
+          <h3 id="apero-title">Loaded nacho's</h3>
+          <p>Een knapperige portie tortillachips om samen te delen, ideaal tijdens een gezellige babbel. Met:</p>
+          <ul class="toppings">
+            <li>Chili con carne</li>
+            <li>Romige cheddarsaus</li>
+            <li>Guacamole</li>
+            <li>Frisse rode salsa</li>
+          </ul>
+        </div>
+      </article>
+
+      <div class="then">
+        <h3>Daarna: aanschuiven aan de truck</h3>
+        <p>Je gasten bestellen zelf aan het luik. Welke gerechten op het menu staan, kies je in je aanvraag.</p>
+      </div>
+
+      <div class="wall">
+        <article class="hboard menu-board taco" id="tacos" aria-labelledby="tacos-title">
+          <div class="hboard-head"><h4 id="tacos-title">Taco's</h4></div>
+          <div class="mb-body">
+            <img class="inset" src="photos/taco-1600.jpg" srcset="photos/taco-800.jpg 800w, photos/taco-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 56vw" width="1600" height="1200" alt="Zachte taco met pulled pork, mangosalsa en verse koriander" loading="lazy" decoding="async">
+            <p>Zachte tortilla's, rijkelijk gevuld en geserveerd in een handige tray, zodat je niet hoeft te smossen.</p>
+            <ul class="items">
+              <li><span class="top"><b>Carnitas</b></span><p>Sappige pulled pork met ui, groene en/of rode salsa en koriander voor wie wil.</p></li>
+              <li><span class="top"><b>Callejero</b></span><p>Pulled pork met pickled onions, Cotija cheese, chipotle-lime dressing en koriander voor wie wil.</p></li>
+              <li><span class="top"><b>al Pastor</b></span><p>Kruidig varkensvlees met gegrilde ananas, ui en koriander voor wie wil.</p></li>
+              <li><span class="top"><b>Tinga de Pollo</b></span><p>Kruidige kip met mango, komkommer en spicy mangosalsa.</p></li>
+              <li><span class="top"><b>Picadillo</b></span><p>Gehakt met sla, pico de gallo, guacamole en kaas.</p></li>
+              <li><span class="top"><b>Fish Taco</b></span><p>Witte vis met coleslaw en chipotle-lime dressing.</p></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="hboard menu-board" id="quesadillas" aria-labelledby="quesadillas-title">
+          <div class="hboard-head"><h4 id="quesadillas-title">Quesadilla's</h4></div>
+          <div class="mb-body">
+            <img class="inset" src="photos/quesadilla-800.jpg" srcset="photos/quesadilla-800.jpg 800w, photos/quesadilla-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 36vw" width="1600" height="1200" alt="Quesadilla in puntjes gesneden, met gesmolten kaas en vlees" loading="lazy" decoding="async">
+            <p>Een dubbelgevouwen tortilla met gesmolten kaas, goudbruin gebakken en in puntjes geserveerd: krokant van buiten, smeuïg van binnen.</p>
+            <ul class="items">
+              <li><span class="top"><b>de Pollo</b></span><p>Gevuld met kruidige kip, kaas en tomatensalsa.</p></li>
+              <li><span class="top"><b>con Carne Picada</b></span><p>Gevuld met gehakt, kaas en tomatensalsa.</p></li>
+            </ul>
+          </div>
+        </article>
+
+        <article class="hboard menu-board" id="enchiladas" aria-labelledby="enchiladas-title">
+          <div class="hboard-head"><h4 id="enchiladas-title">Enchilada's</h4></div>
+          <div class="mb-body">
+            <img class="inset" src="photos/enchilada-800.jpg" srcset="photos/enchilada-800.jpg 800w, photos/enchilada-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 36vw" width="1600" height="1200" alt="Enchilada's met saus, gesmolten kaas en zure room" loading="lazy" decoding="async">
+            <p>Opgerolde tortilla's, overgoten met saus en in de oven gebakken met veel romige kaas.</p>
+            <ul class="items">
+              <li><span class="top"><b>Vulling in overleg</b></span><p>Vlees, kaas, bonen of groenten: we stemmen het samen af bij je offerte.</p></li>
+            </ul>
+          </div>
+        </article>
+      </div>
+
+      <div class="wall-cta">
+        <a class="ticket" href="#offerte">Stel je menu samen<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p>Je kiest de gerechten in je aanvraag en kan ze nadien nog altijd aanpassen.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- GOED OM TE WETEN -->
+  <section class="sec know" aria-labelledby="know-title">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 id="know-title">Goed om te weten</h2>
+        <p>Eten, bediening en sfeer zijn inbegrepen. Toch zijn er enkele zaken waar je op moet letten.</p>
+      </div>
+      <div class="know-grid">
+        <div class="hboard">
+          <div class="hboard-head"><h3>Aan de truck</h3></div>
+          <dl class="facts mb-body">
+            <div><dt>Hoeveel per persoon?</dt><dd>Taco's en quesadilla's zijn niet zo groot. Uit ervaring raden we 3 tot 4 gerechten per volwassene aan.</dd></div>
+            <div><dt>Geen koriander?</dt><dd>Geen probleem. Elke gast kiest zelf of er koriander op komt.</dd></div>
+            <div><dt>Veggie taco</dt><dd>Op aanvraag. Graag op voorhand bevestigen, want we brengen die niet standaard mee.</dd></div>
+            <div><dt>Pikant?</dt><dd>Gekruid, maar kindvriendelijk. Voor de durvers is er een extra hete topping.</dd></div>
+          </dl>
+        </div>
+        <div class="hboard">
+          <div class="hboard-head"><h3>Bij jou ter plaatse</h3></div>
+          <dl class="facts mb-body">
+            <div><dt>Plaats</dt><dd>Een plek van 4 m op 3 m voor de truck.</dd></div>
+            <div><dt>Doorgang</dt><dd>Een vlotte doorgang van minstens 3 m breed.</dd></div>
+            <div><dt>Stroom</dt><dd>3 stopcontacten op een <strong>aparte zekering</strong>, op max. 50 m, zonder andere toestellen erop. De kabels brengen we zelf mee.</dd></div>
+            <div><dt>Onvoldoende stroom?</dt><dd>Dan brengen we een generator mee. Die werkt op benzine en maakt een beperkt lawaai.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WIE ZIJN WIJ -->
+  <section class="sec" id="verhaal" data-nav="verhaal" aria-labelledby="story-title">
+    <div class="wrap">
+      <div class="hatch story-hatch">
+      <article class="board-card story">
+        <figure><img src="photos/team-1600.jpg" srcset="photos/team-800.jpg 800w, photos/team-1600.jpg 1600w" sizes="(max-width: 960px) 100vw, 48vw" width="1600" height="800" alt="Kristof en Ann aan het werk in de foodtruck" loading="lazy" decoding="async"></figure>
+        <div class="story-copy">
+          <h2 id="story-title">Wie zijn wij?</h2>
+          <p>Kristof is al jaren gepassioneerd door de Mexicaanse keuken. De kleurrijke smaken, het pittige karakter en de warme gastvrijheid van Mexico hebben hem altijd gefascineerd. In zijn keuken experimenteerde hij jarenlang voor zijn gezin - maar één droom bleef steeds op de achtergrond sluimeren: een eigen foodtruck. Echter bleef dit lang slechts een droom. Er ontbrak net dat ene duwtje in de rug…</p>
+          <p>Tot Ann, zijn lieve vriendin, in zijn leven kwam. Zij geloofde in zijn talent en zijn passie. Dankzij haar waagde Kristof eindelijk de sprong. En zo werd hun foodtruck geboren. Samen serveren ze met trots heerlijke taco’s, enchillada's, quesadilla’s en meer, allemaal met een glimlach én een vleugje liefde. Of je nu houdt van pittig, smeuïg of verrassend fris: Kristof en Ann toveren gegarandeerd een Mexicaanse lach op je gezicht.</p>
+        </div>
+      </article>
+      </div>
+      <div class="act story-cta">
+        <a class="ticket" href="#offerte">Vraag een offerte<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <span class="call">of bel <a href="tel:+32476799987">0476 79 99 87</a></span>
+      </div>
+      <div class="story-social">
+        <p class="social-lead">Benieuwd waar de truck staat of wat gasten ervan vinden?</p>
+        <ul class="socials">
+          <li><a href="https://www.instagram.com/dos_gringos/" target="_blank" rel="noopener noreferrer">
+            <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><radialGradient id="ig-grad" cx="30%" cy="107%" r="150%"><stop offset="0" stop-color="#fdf497"/><stop offset=".05" stop-color="#fdf497"/><stop offset=".45" stop-color="#fd5949"/><stop offset=".6" stop-color="#d6249f"/><stop offset=".9" stop-color="#285aeb"/></radialGradient></defs><rect width="48" height="48" rx="13" fill="url(#ig-grad)"/><g fill="none" stroke="#fff" stroke-width="3.4"><rect x="10.5" y="10.5" width="27" height="27" rx="8"/><circle cx="24" cy="24" r="6.4"/></g><circle cx="32.6" cy="15.4" r="2" fill="#fff"/></svg>
+            <span class="txt"><b>Instagram</b><small>@dos_gringos</small></span>
+          </a></li>
+          <li><a href="https://www.facebook.com/p/Dos-Gringos-61571643013971/" target="_blank" rel="noopener noreferrer">
+            <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="fb-clip"><circle cx="24" cy="24" r="24"/></clipPath></defs><circle cx="24" cy="24" r="24" fill="#1877f2"/><path clip-path="url(#fb-clip)" fill="#fff" d="M33.3 31l1.1-7h-6.7v-4.5c0-1.9.9-3.8 4-3.8h3V9.8s-2.8-.5-5.4-.5c-5.5 0-9.1 3.3-9.1 9.4V24h-6.1v7h6.1v17h7.5V31z"/></svg>
+            <span class="txt"><b>Facebook</b><small>Dos Gringos</small></span>
+          </a></li>
+          <li><a href="https://share.google/WiPvYe4hbG7VboXb4" target="_blank" rel="noopener noreferrer">
+            <svg class="logo" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="24" fill="#fff"/><g fill="none" stroke-width="5.6"><path d="M24.6 24H37a13 13 0 0 1-3.8 9.2" stroke="#4285f4"/><path d="M33.2 33.2a13 13 0 0 1-18.4 0" stroke="#34a853"/><path d="M14.8 33.2a13 13 0 0 1-3-13.6" stroke="#fbbc05"/><path d="M11.8 19.6a13 13 0 0 1 22.1-3.9" stroke="#ea4335"/></g></svg>
+            <span class="txt"><b>Google reviews</b><small>Lees wat gasten zeggen</small></span>
+          </a></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer id="footer">
+  <div class="wrap">
+    <div class="foot">
+      <img src="logo/logo-landscape@small.png" width="427" height="160" alt="Dos Gringos" loading="lazy">
+      <nav aria-label="Voettekst">
+        <a href="#aanbod">Ons aanbod</a>
+        <a href="#verhaal">Wie zijn wij?</a>
+        <a href="#offerte">Vraag een offerte</a>
+      </nav>
+      <div class="reach">
+        <a href="tel:+32476799987">0476 79 99 87</a>
+        <a href="mailto:info@dos-gringos.be">info@dos-gringos.be</a>
+      </div>
+    </div>
+    <div class="legal">
+      <span>© <span id="year">2026</span> <span translate="no">Dos Gringos</span></span>
+      <span>Stoffelan VOF · Kortrijksestraat 449, 8020 Oostkamp · BTW BE 1019.685.576</span>
+      <nav class="legal-links" aria-label="Juridische informatie"><a href="privacy.html">Privacy</a><a href="cookies.html">Cookies</a><a href="voorwaarden.html">Voorwaarden</a></nav>
+    </div>
+  </div>
+</footer>
+
+<!-- OFFERTE: aparte pagina, bereikbaar via #offerte -->
+<div class="sheet" id="offerte-page" role="dialog" aria-modal="true" aria-labelledby="sheet-title">
+  <div class="sheet-bar">
+    <div class="wrap">
+      <img src="logo/logo-landscape@small.png" width="427" height="160" alt="Dos Gringos">
+      <button type="button" class="sheet-close" id="sheet-close">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
+        <span>Terug naar de site</span>
+      </button>
+    </div>
+  </div>
+  <div class="sheet-body">
+    <div class="wrap">
+      <div class="sheet-head">
+        <h2 id="sheet-title" tabindex="-1">Vraag een offerte</h2>
+        <p>Vier korte stappen. Daarna maken Kristof en Ann een offerte op maat voor jouw feest.</p>
+      </div>
+
+      <nav aria-label="Stappen van je aanvraag">
+        <ol class="progress">
+          <li><button type="button" data-go="0"><span class="n"><span class="num">1</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="l">Je feest</span></button></li>
+          <li><button type="button" data-go="1"><span class="n"><span class="num">2</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="l">Het menu</span></button></li>
+          <li><button type="button" data-go="2"><span class="n"><span class="num">3</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="l">De locatie</span></button></li>
+          <li><button type="button" data-go="3"><span class="n"><span class="num">4</span><svg class="ok" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg></span><span class="l">Nazicht</span></button></li>
+        </ol>
+      </nav>
+      <p class="sr-only" id="step-live" aria-live="polite"></p>
+
+      <div class="flow">
+        <form class="card" id="quote-form" novalidate>
+          <section class="step" data-title="Je feest" aria-labelledby="s1">
+            <h3 id="s1" tabindex="-1">Over je feest</h3>
+            <p class="step-intro">Een schatting volstaat. Je kan alles later nog aanpassen.</p>
+            <fieldset>
+              <legend>Wat vieren we?</legend>
+              <div class="chips">
+                <input type="radio" name="occasion" id="o1" value="Verjaardag" checked><label for="o1">Verjaardag</label>
+                <input type="radio" name="occasion" id="o2" value="Communie"><label for="o2">Communie</label>
+                <input type="radio" name="occasion" id="o3" value="Huwelijk"><label for="o3">Huwelijk</label>
+                <input type="radio" name="occasion" id="o4" value="Bedrijfsfeest"><label for="o4">Bedrijfsfeest</label>
+                <input type="radio" name="occasion" id="o5" value="Ander feest" aria-controls="other-wrap"><label for="o5">Iets anders</label>
+              </div>
+              <div class="gen" id="other-wrap" inert><div><div class="other-field">
+                <label class="lbl" for="occasion-other">Wat vieren jullie precies?</label>
+                <input type="text" id="occasion-other" maxlength="60" placeholder="Bv. babyborrel, jubileum, buurtfeest…" autocomplete="off">
+              </div></div></div>
+            </fieldset>
+            <div class="row">
+              <div class="field"><label class="lbl" for="date">Datum</label><input type="date" id="date" name="date" autocomplete="off"></div>
+              <div class="field"><label class="lbl" for="place">Gemeente</label><input type="text" id="place" name="place" placeholder="Bv. Brugge…" autocomplete="address-level2"></div>
+            </div>
+            <fieldset>
+              <legend id="guests-lbl">Aantal gasten</legend>
+              <div class="stepper" role="group" aria-labelledby="guests-lbl">
+                <button type="button" data-step="guests" data-d="-5" aria-label="Minder gasten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <output id="guests" aria-live="polite">40</output>
+                <button type="button" data-step="guests" data-d="5" aria-label="Meer gasten"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+            </fieldset>
+          </section>
+
+          <section class="step" data-title="Het menu" aria-labelledby="s2" hidden>
+            <h3 id="s2" tabindex="-1">Wat komt er op tafel?</h3>
+            <p class="step-intro">Eerst loaded nacho's bij de apero, daarna aanschuiven aan de truck.</p>
+            <label class="switch">
+              <span><b>Loaded nacho's bij de apero</b><small>Eén nachoschotel per 3 personen</small></span>
+              <input type="checkbox" id="apero-on" checked>
+            </label>
+            <fieldset>
+              <legend id="pp-lbl">Gerechten per volwassene</legend>
+              <div class="stepper" role="group" aria-labelledby="pp-lbl">
+                <button type="button" data-step="pp" data-d="-1" aria-label="Minder gerechten per persoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg></button>
+                <output id="pp" aria-live="polite">3</output>
+                <button type="button" data-step="pp" data-d="1" aria-label="Meer gerechten per persoon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>
+              </div>
+              <span class="hint">Taco's en quesadilla's zijn niet zo groot. We raden 3 tot 4 aan.</span>
+            </fieldset>
+            <div class="tally" aria-live="polite">
+              <div><b id="t-dishes">120</b><span>gerechten aan de truck (ongeveer)</span></div>
+              <div id="t-plates-box"><b id="t-plates">14</b><span>nachoschotels bij de apero</span></div>
+            </div>
+            <fieldset class="menu-pick">
+              <legend>Wat staat er op het menu aan de truck?</legend>
+              <span class="hint">Kies wat je gasten kunnen bestellen. Twijfel je nog? Laat het open, dan geven we je advies.</span>
+              <div id="dish-pick"></div>
+            </fieldset>
+            <label class="switch">
+              <span><b>Ook een veggie taco</b><small>Op aanvraag, we bevestigen dit op voorhand</small></span>
+              <input type="checkbox" id="veggie">
+            </label>
+          </section>
+
+          <section class="step" data-title="De locatie" aria-labelledby="s3" hidden>
+            <h3 id="s3" tabindex="-1">Waar komt de truck?</h3>
+            <p class="step-intro">Weet je het nog niet zeker? Geen probleem, dan bekijken we het samen.</p>
+            <fieldset>
+              <legend>Wat is al in orde? <span class="hint" style="display:inline;font-weight:400">Vink aan wat klopt.</span></legend>
+              <div class="chips small checks">
+                <input type="checkbox" name="loc" id="l1" value="plek van 4 x 3 m"><label for="l1">Plek van 4 × 3 m</label>
+                <input type="checkbox" name="loc" id="l2" value="doorgang van min. 3 m breed"><label for="l2">Doorgang van min. 3 m breed</label>
+              </div>
+              <span class="hint">De truck heeft een plek van 4 m op 3 m nodig en een vlotte doorgang van minstens 3 m breed.</span>
+            </fieldset>
+            <fieldset>
+              <legend>Stroom</legend>
+              <div class="chips small">
+                <input type="radio" name="power" id="p1" value="3 aparte stroomkringen voorzien"><label for="p1">3 aparte kringen op max. 50 m</label>
+                <input type="radio" name="power" id="p2" value="graag een stroomgenerator"><label for="p2">Graag een generator</label>
+                <input type="radio" name="power" id="p3" value="weet ik nog niet" checked><label for="p3">Weet ik nog niet</label>
+              </div>
+              <span class="hint">3 stopcontacten die elk op een afzonderlijke zekering zitten, zonder andere toestellen erop. De bekabeling brengen we zelf mee.</span>
+              <div class="gen" id="gen"><div><div class="gen-inner">De generator neemt een deel van de voorzieningen over (zie offerte). Let wel: hij werkt op benzine en maakt een beperkt lawaai.</div></div></div>
+            </fieldset>
+          </section>
+
+          <section class="step" data-title="Nazicht" aria-labelledby="s4" hidden>
+            <h3 id="s4" tabindex="-1">Nazicht en versturen</h3>
+            <p class="step-intro">Klopt alles? Vul je gegevens in en verstuur je aanvraag.</p>
+            <dl class="review" id="review"></dl>
+            <div class="row">
+              <div class="field"><label class="lbl" for="name">Naam</label><input type="text" id="name" name="name" autocomplete="name" aria-describedby="name-err"><p class="err" id="name-err" hidden>Vul je naam in, zodat Kristof en Ann weten van wie de aanvraag komt.</p></div>
+              <div class="field"><label class="lbl" for="email">E-mail</label><input type="email" id="email" name="email" autocomplete="email" inputmode="email" aria-describedby="email-err"><p class="err" id="email-err" hidden>Vul een geldig e-mailadres in, zodat Kristof en Ann je kunnen antwoorden.</p></div>
+              <div class="field"><label class="lbl" for="phone">Telefoon</label><input type="tel" id="phone" name="phone" autocomplete="tel" inputmode="tel" aria-describedby="phone-err"><p class="err" id="phone-err" hidden>Vul je telefoonnummer in, zodat Kristof en Ann je kunnen bereiken.</p></div>
+            </div>
+            <div class="field"><label class="lbl" for="msg">Nog iets dat we moeten weten?</label><textarea id="msg" name="msg" placeholder="Bv. aantal kinderen, allergieën, uur van de apero…"></textarea></div>
+            <p class="privacy-note">Na het versturen krijg je een bevestiging per mail. We gebruiken je gegevens alleen om je aanvraag te beantwoorden. Lees meer in onze <a href="privacy.html" target="_blank" rel="noopener">privacyverklaring</a>.</p>
+            <div class="hp" aria-hidden="true"><label for="hp-field">Laat dit leeg</label><input type="text" id="hp-field" tabindex="-1" autocomplete="off"></div>
+            <p class="err" id="send-err" role="alert" hidden>Versturen lukte niet. Probeer het opnieuw, of mail naar <a href="mailto:info@dos-gringos.be">info@dos-gringos.be</a> of bel <a href="tel:+32476799987">0476 79 99 87</a>.</p>
+          </section>
+
+          <div class="step-nav">
+            <button type="button" class="back is-hidden" id="back"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>Terug</button>
+            <button type="submit" class="next" id="next"><span id="next-label">Volgende</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button>
+          </div>
+        </form>
+
+        <aside class="recap" aria-labelledby="recap-title">
+          <h3 id="recap-title">Jouw aanvraag</h3>
+          <dl id="recap-list"></dl>
+          <p class="recap-contact">Liever even bellen? <a href="tel:+32476799987">0476 79 99 87</a><br>Of mail naar <a href="mailto:info@dos-gringos.be">info@dos-gringos.be</a></p>
+        </aside>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<script>
+(() => {
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const $ = (s, r = document) => r.querySelector(s);
+  const $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const pop = el => { el.classList.remove('pop'); void el.offsetWidth; el.classList.add('pop'); };
+  $('#year').textContent = new Date().getFullYear();
+
+  requestAnimationFrame(() => document.body.classList.add('ready'));
+
+  /* ---------- gedeelde staat ---------- */
+  const state = { guests: 40, pp: 3, apero: true, veggie: false, picked: new Set() };
+  const LIMITS = { guests: [30, Infinity, 5], pp: [1, 8, 1] };
+  const plates = () => Math.ceil(state.guests / 3);
+
+  /* ---------- kop ---------- */
+  const bar = $('#bar');
+  let lastY = scrollY;
+  addEventListener('scroll', () => {
+    const y = scrollY;
+    bar.classList.toggle('scrolled', y > 40);
+    bar.classList.toggle('hide', y > 500 && y > lastY + 4);
+    if (y < lastY - 4) bar.classList.remove('hide');
+    lastY = y;
+  }, { passive: true });
+
+  const navLinks = $$('.bar nav a');
+  const navIO = new IntersectionObserver(entries => entries.forEach(e => {
+    if (!e.isIntersecting) return;
+    navLinks.forEach(a => a.getAttribute('href') === '#' + e.target.dataset.nav ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'));
+  }), { rootMargin: '-45% 0px -50% 0px' });
+  $$('main > section').forEach(sec => navIO.observe(sec));
+
+  /* ---------- menu kiezen in de offerte ---------- */
+  const DISHES = [{"id": "carnitas", "name": "Taco Carnitas", "short": "Carnitas", "desc": "Sappige pulled pork met ui, groene en/of rode salsa en koriander voor wie wil.", "group": "taco"}, {"id": "callejero", "name": "Taco Callejero", "short": "Callejero", "desc": "Pulled pork met pickled onions, Cotija cheese, chipotle-lime dressing en koriander voor wie wil.", "group": "taco"}, {"id": "pastor", "name": "Taco al Pastor", "short": "al Pastor", "desc": "Kruidig varkensvlees met gegrilde ananas, ui en koriander voor wie wil.", "group": "taco"}, {"id": "tinga", "name": "Tinga Taco de Pollo", "short": "Tinga de Pollo", "desc": "Kruidige kip met mango, komkommer en spicy mangosalsa.", "group": "taco"}, {"id": "picadillo", "name": "Taco Picadillo", "short": "Picadillo", "desc": "Gehakt met sla, pico de gallo, guacamole en kaas.", "group": "taco"}, {"id": "fish", "name": "Fish Taco", "short": "Fish Taco", "desc": "Witte vis met coleslaw en chipotle-lime dressing.", "group": "taco"}, {"id": "q-pollo", "name": "Quesadilla de Pollo", "short": "de Pollo", "desc": "Gevuld met kruidige kip, kaas en tomatensalsa.", "group": "quesadilla"}, {"id": "q-carne", "name": "Quesadilla con Carne Picada", "short": "con Carne Picada", "desc": "Gevuld met gehakt, kaas en tomatensalsa.", "group": "quesadilla"}, {"id": "enchiladas", "name": "Enchilada's", "short": "Enchilada's", "desc": "Vlees, kaas, bonen of groenten: we stemmen het samen af bij je offerte.", "group": "enchilada"}];
+  const GROUPS = [['taco', "Taco's"], ['quesadilla', "Quesadilla's"], ['enchilada', "Enchilada's"]];
+  const CHECK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12.5 4.5 4.5L19 7.5"/></svg>';
+  const pickBox = $('#dish-pick');
+  pickBox.innerHTML = GROUPS.map(([g, label]) => `<div class="pick-group" role="group" aria-label="${label}"><p class="pick-label" aria-hidden="true">${label}</p><div class="pick-grid">` +
+    DISHES.filter(d => d.group === g).map(d => `<input type="checkbox" id="d-${d.id}" value="${d.id}" aria-label="${d.name}" aria-describedby="pd-${d.id}">` +
+      `<label for="d-${d.id}"><span class="pk-top"><b>${d.short}</b></span><span class="pk-desc" id="pd-${d.id}">${d.desc}</span><span class="pk-box" aria-hidden="true">${CHECK}</span></label>`).join('') +
+    '</div></div>').join('');
+  // 'input' komt vóór de render van het formulier, zodat de keuze niet teruggezet wordt
+  pickBox.addEventListener('input', e => {
+    e.target.checked ? state.picked.add(e.target.value) : state.picked.delete(e.target.value);
+  });
+  const pickedNames = () => DISHES.filter(d => state.picked.has(d.id)).map(d => d.name);
+
+  /* ---------- offertepagina ---------- */
+  const sheet = $('#offerte-page');
+  const behind = [bar, $('main'), $('#footer')];
+  let opener = null, pushed = false;
+  document.addEventListener('click', e => { const a = e.target.closest('a[href="#offerte"]'); if (a) opener = a; });
+  const applyRoute = () => {
+    const open = location.hash === '#offerte';
+    if (open === sheet.classList.contains('open')) return;
+    sheet.classList.toggle('open', open);
+    document.body.classList.toggle('locked', open);
+    behind.forEach(el => el.inert = open);
+    if (open) {
+      sheet.scrollTop = 0;
+      render();
+      $('#sheet-title').focus({ preventScroll: true });
+    } else if (opener) {
+      opener.focus({ preventScroll: true });
+    }
+  };
+  addEventListener('hashchange', () => { pushed = location.hash === '#offerte'; applyRoute(); });
+  const closeSheet = () => {
+    if (pushed) history.back();
+    else { history.replaceState(null, '', location.pathname + location.search); applyRoute(); }
+  };
+  $('#sheet-close').addEventListener('click', closeSheet);
+  addEventListener('keydown', e => { if (e.key === 'Escape' && sheet.classList.contains('open')) closeSheet(); });
+
+  /* ---------- formulier: velden ---------- */
+  const form = $('#quote-form');
+  $$('[data-step]').forEach(b => b.addEventListener('click', () => {
+    const k = b.dataset.step, [min, max] = LIMITS[k];
+    state[k] = Math.min(max, Math.max(min, state[k] + +b.dataset.d));
+    render(false, k);
+  }));
+  $('#apero-on').addEventListener('change', e => { state.apero = e.target.checked; render(); });
+  $('#veggie').addEventListener('change', e => { state.veggie = e.target.checked; render(); });
+  form.addEventListener('change', e => {
+    if (e.target.name === 'power') $('#gen').classList.toggle('open', e.target.value === 'graag een stroomgenerator');
+    if (e.target.name === 'occasion') {
+      const other = e.target.value === 'Ander feest', wrap = $('#other-wrap');
+      wrap.classList.toggle('open', other);
+      wrap.inert = !other;
+      if (other) setTimeout(() => $('#occasion-other').focus({ preventScroll: true }), 50);
+    }
+    render();
+  });
+  form.addEventListener('input', () => render());
+
+  const fmtDate = v => v ? new Date(v + 'T12:00').toLocaleDateString('nl-BE', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' }) : '';
+  const esc = s => s.replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const cap = s => s.charAt(0).toUpperCase() + s.slice(1);
+  // "Iets anders" met een eigen omschrijving: toon die omschrijving.
+  const occasionLabel = () => {
+    const other = $('#occasion-other').value.trim();
+    return form.occasion.value === 'Ander feest' && other ? cap(other) : form.occasion.value;
+  };
+  const POWER = { '3 aparte stroomkringen voorzien': '3 aparte kringen voorzien', 'graag een stroomgenerator': 'Graag een generator', 'weet ik nog niet': 'Nog niet geweten' };
+
+  // één bron voor het overzicht, het nazicht en de mail
+  const rows = () => {
+    const names = pickedNames(), okLoc = $$('input[name="loc"]:checked', form).map(i => cap(i.value));
+    if (state.veggie) names.push('veggie taco');
+    return [
+      { step: 0, k: 'Feest', v: occasionLabel() },
+      { step: 0, k: 'Datum', v: fmtDate($('#date').value), empty: 'Nog te bepalen' },
+      { step: 0, k: 'Gemeente', v: $('#place').value.trim(), empty: 'Nog te bepalen' },
+      { step: 0, k: 'Gasten', v: String(state.guests) },
+      { step: 1, k: 'Apero', v: state.apero ? `Loaded nacho's, ${plates()} schotels` : 'Geen apero' },
+      { step: 1, k: 'Aan de truck', v: `±${state.guests * state.pp} gerechten, ${state.pp} per volwassene` },
+      { step: 1, k: 'Assortiment', v: names.join(', '), empty: 'Nog te kiezen' },
+      { step: 2, k: 'Locatie in orde', v: okLoc.join(', '), empty: 'Nog na te kijken' },
+      { step: 2, k: 'Stroom', v: POWER[form.power.value] }
+    ];
+  };
+  const ddHtml = r => r.v ? `<dd>${esc(r.v)}</dd>` : `<dd class="empty">${r.empty}</dd>`;
+  const phoneOk = v => v.replace(/\D/g, '').length >= 8;
+  const emailOk = v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim());
+
+  /* ---------- formulier: stappen ---------- */
+  const steps = $$('.step', form), dots = $$('.progress li');
+  const backBtn = $('#back'), nextBtn = $('#next');
+  let current = 0;
+  function goStep(i, focus = true) {
+    const prev = current;
+    current = Math.max(0, Math.min(steps.length - 1, i));
+    steps.forEach((st, k) => { st.hidden = k !== current; st.classList.remove('enter', 'from-left'); });
+    const st = steps[current];
+    void st.offsetWidth; st.classList.add('enter'); st.classList.toggle('from-left', current < prev);
+    dots.forEach((d, k) => {
+      d.classList.toggle('done', k < current);
+      d.classList.toggle('now', k === current);
+      const b = $('button', d);
+      k === current ? b.setAttribute('aria-current', 'step') : b.removeAttribute('aria-current');
+    });
+    backBtn.classList.toggle('is-hidden', current === 0);
+    const last = current === steps.length - 1;
+    $('.flow').classList.toggle('at-end', last);
+    nextBtn.classList.toggle('send', last);
+    $('#next-label').innerHTML = last ? 'Verstuur je aanvraag' : `Volgende<span class="to">: ${steps[current + 1].dataset.title.toLowerCase()}</span>`;
+    $('#step-live').textContent = `Stap ${current + 1} van ${steps.length}: ${st.dataset.title}`;
+    if (focus) {
+      sheet.scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' });
+      $('h3', st).focus({ preventScroll: true });
+    }
+    render();
+  }
+  backBtn.addEventListener('click', () => goStep(current - 1));
+  sheet.addEventListener('click', e => { const g = e.target.closest('[data-go]'); if (g) goStep(+g.dataset.go); });
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (current < steps.length - 1) { goStep(current + 1); return; }
+    const mark = (el, bad) => {
+      bad ? el.setAttribute('aria-invalid', 'true') : el.removeAttribute('aria-invalid');
+      $('#' + el.id + '-err').hidden = !bad;
+      return bad;
+    };
+    const name = $('#name'), email = $('#email'), phone = $('#phone');
+    const bad = [
+      mark(name, !name.value.trim()) && name,
+      mark(email, !emailOk(email.value)) && email,
+      mark(phone, !phoneOk(phone.value)) && phone
+    ].filter(Boolean);
+    if (bad.length) { bad[0].focus(); return; }
+    send();
+  });
+
+  /* ---------- formulier: versturen via /api/quote (Resend) ----------
+     De bezoeker blijft op de site. De server stuurt de aanvraag naar info@ en een bevestiging naar de bezoeker. */
+  const sendErr = $('#send-err');
+  const resetSend = () => { nextBtn.disabled = false; $('#next-label').textContent = 'Verstuur je aanvraag'; };
+  async function send() {
+    const payload = {
+      name: $('#name').value.trim(),
+      email: $('#email').value.trim(),
+      phone: $('#phone').value.trim(),
+      message: $('#msg').value.trim(),
+      details: rows().map(r => ({ k: r.k, v: r.v || r.empty })),
+      company: $('#hp-field').value
+    };
+    sendErr.hidden = true;
+    nextBtn.disabled = true;
+    $('#next-label').textContent = 'Bezig met versturen…';
+    try {
+      const res = await fetch('/api/quote', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const out = await res.json().catch(() => ({}));
+      if (res.ok && out.ok) { location.href = 'bedankt.html'; return; }
+    } catch (_) {}
+    resetSend();
+    sendErr.hidden = false;
+  }
+  // Terug met de knop Vorige: formulier weer bruikbaar maken.
+  addEventListener('pageshow', e => { if (e.persisted) resetSend(); });
+  $('#name').addEventListener('input', e => {
+    if (e.target.value.trim()) { e.target.removeAttribute('aria-invalid'); $('#name-err').hidden = true; }
+  });
+  $('#email').addEventListener('input', e => {
+    if (emailOk(e.target.value)) { e.target.removeAttribute('aria-invalid'); $('#email-err').hidden = true; }
+  });
+  $('#phone').addEventListener('input', e => {
+    if (phoneOk(e.target.value)) { e.target.removeAttribute('aria-invalid'); $('#phone-err').hidden = true; }
+  });
+
+  /* ---------- niets bewaren op dit toestel ----------
+     Oudere versies bewaarden een concept van de aanvraag in de browser. Dat wissen we, nu wordt niets meer bewaard. */
+  try { localStorage.removeItem('dos-gringos-offerte'); } catch (_) {}
+
+  function render(_, stepped) {
+    $('#guests').textContent = state.guests;
+    $('#pp').textContent = state.pp;
+    $$('[data-step]').forEach(b => {
+      const [min, max] = LIMITS[b.dataset.step], v = state[b.dataset.step];
+      b.disabled = +b.dataset.d < 0 ? v <= min : v >= max;
+    });
+    $('#t-dishes').textContent = state.guests * state.pp;
+    $('#t-plates').textContent = state.apero ? plates() : 0;
+    $('#t-plates-box').classList.toggle('off', !state.apero);
+    $$('[data-bind="guests"]').forEach(el => el.textContent = state.guests);
+    $$('[data-bind="plates"]').forEach(el => el.textContent = plates());
+    if (stepped) { pop($('#t-dishes')); if (stepped === 'guests') pop($('#t-plates')); }
+
+    $$('input', pickBox).forEach(i => { i.checked = state.picked.has(i.value); });
+
+    const r = rows();
+    $('#recap-list').innerHTML = r.map(x => `<div><dt>${x.k}</dt>${ddHtml(x)}</div>`).join('');
+    $('#review').innerHTML = r.map(x => `<div><dt>${x.k}</dt>${ddHtml(x)}<button type="button" class="linkbtn" data-go="${x.step}">Wijzig<span class="sr-only"> ${x.k.toLowerCase()}</span></button></div>`).join('');
+  }
+
+  goStep(0, false);
+  applyRoute();
+})();
+</script>
+</body>
+</html>
