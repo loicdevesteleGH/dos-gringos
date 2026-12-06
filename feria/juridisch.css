@@ -53,3 +53,7 @@ p, li, a { overflow-wrap: break-word; }
   .bar img { width: 120px; }
   .bar .back { white-space: nowrap; font-size: .95rem; }
 }
+
+footer .credit { flex-basis: 100%; font-size: .75rem; opacity: .7; }
+footer .credit a { color: inherit; font-weight: inherit; text-underline-offset: 2px; }
+footer .credit a:hover { color: var(--bone); }
